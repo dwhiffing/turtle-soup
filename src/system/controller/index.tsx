@@ -1,0 +1,62 @@
+import { useWorld } from 'koota/react'
+import { useEffect, useRef } from 'react'
+import { type Object3D } from 'three'
+import { Controllable, Mesh, PhysicsBody } from '../traits'
+import { PerspectiveCamera, PointerLockControls } from '@react-three/drei'
+import { RigidBody, CapsuleCollider } from '@react-three/rapier'
+
+export function Controller({
+  level,
+  position,
+}: {
+  level: number
+  position?: [number, number, number]
+}) {
+  const world = useWorld()
+  const bodyRef = useRef<any>(null)
+  const perspCamRef = useRef<any>(null)
+  const ref = useRef<Object3D>(null)
+  const [x, y, z] = position ?? [0, 0.1, 0]
+
+  useEffect(() => {
+    bodyRef.current?.setTranslation({ x: x, y: y, z: z }, true)
+    bodyRef.current?.setLinvel({ x: 0, y: 0, z: 0 }, true)
+    bodyRef.current?.setAngvel({ x: 0, y: 0, z: 0 }, true)
+  }, [level])
+
+  useEffect(() => {
+    if (!ref.current) return
+
+    const entity = world.spawn(
+      Controllable,
+      Mesh(ref.current ?? undefined),
+      PhysicsBody({ api: bodyRef }),
+    )
+
+    return () => void entity.destroy()
+  }, [world, x, y, z])
+
+  return (
+    <group ref={ref}>
+      <RigidBody
+        colliders={false}
+        lockRotations
+        ref={bodyRef}
+        type="dynamic"
+        position={[x, y, z]}
+        mass={1}>
+        <CapsuleCollider args={[0.125, 0.2]} />
+        <PerspectiveCamera
+          ref={perspCamRef}
+          makeDefault
+          name="playerCamera"
+          fov={75}
+          position={[0, 0.18, 0]}
+          zoom={1.6}
+          rotation={[0, -Math.PI, 0]}
+        />
+        <PointerLockControls enabled camera={perspCamRef.current} />
+      </RigidBody>
+    </group>
+  )
+}
