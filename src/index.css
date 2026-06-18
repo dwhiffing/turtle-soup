@@ -5,6 +5,10 @@ body {
   padding: 0;
 }
 
+canvas {
+  image-rendering: pixelated;
+}
+
 .scene-fade {
   position: fixed;
   inset: 0;

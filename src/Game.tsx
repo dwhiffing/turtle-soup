@@ -10,7 +10,6 @@ import { useShallow } from 'zustand/react/shallow'
 import { DEBUG } from './constants'
 
 export function Game() {
-  const [dpr, setDpr] = useState(2)
   const [level, pendingLevel, setLevel, setAllowMovement] = useStore(
     gameStore,
     useShallow((s) => [
@@ -23,14 +22,7 @@ export function Game() {
 
   return (
     <>
-      <Canvas dpr={dpr} shadows>
-        <PerformanceMonitor
-          iterations={10}
-          threshold={0.75}
-          flipflops={4}
-          onIncline={() => setDpr(3)}
-          onDecline={() => setDpr(1)}
-        />
+      <Canvas dpr={0.2} shadows="soft" gl={{ antialias: false }}>
         <Preload all />
 
         <RootProviders>
