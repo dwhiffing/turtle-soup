@@ -9,6 +9,7 @@ import SpawnPoint from '../entities/spawnPoint'
 import Book from '../entities/book'
 import WineGlass from '../entities/wineGlass'
 import Candle from '../entities/candle'
+import RosePetals from '../entities/rosePetals'
 
 export function LevelOne() {
   const floorTexture = useBathroomTileTexture()
@@ -19,30 +20,80 @@ export function LevelOne() {
       position={[0, 0, 0]}
       floorTexture={floorTexture}
       wallTexture={wallTexture}>
-      <SpawnPoint position={[-1.7, 0.1, 1.65]} />
-      <Light position={[0.55, 0, -0.54]} intensity={0.5} color="#ff9922" />
+      <SpawnPoint position={[-1.2, 0.1, 1.74]} rotation={[0, 2.4, 0]} />
+      <Light position={[0, 0, 0]} intensity={0.4} color="#ff9922" />
 
-      <Bathtub position={[0.05, 0.01, 0.03]} scale={[0.25, 0.25, 0.25]} />
+      <Bathtub
+        position={[0.05, 0.01, 0.03]}
+        scale={[0.25, 0.25, 0.25]}
+        rotation={[0, 0, 0]}
+      />
+      <FoldingChair position={[0.87, 0.01, -1.01]} rotation={[0, -0.73, 0]} />
+      <FoldingChair position={[-0.87, 0.01, -1]} rotation={[0, 0.55, 0]} />
+      <FoldingChair position={[1.18, 0.01, -0.38]} rotation={[0, -1.37, 0]} />
+      <FoldingChair position={[-1.22, 0.01, -0.07]} rotation={[0, 1.32, 0]} />
       <FoldingChair
-        position={[0.85, 0.01, -0.62]}
-        rotation={[0, -1.3788101090755205, 0]}
+        position={[0.69, 0.01, 1.16]}
+        rotation={[3.141, -0.69, 3.14]}
       />
+      <FoldingChair
+        position={[1.1, 0.01, 0.66]}
+        rotation={[3.14, -0.94, 3.14]}
+      />
+      <FoldingChair
+        position={[-1, 0.01, 0.81]}
+        rotation={[-3.14, 1.13, -3.14]}
+      />
+      <FoldingChair
+        position={[-0.02, 0.01, 1.23]}
+        rotation={[3.14, -0.034, 3.14]}
+      />
+      <FoldingChair position={[0.27, 0.01, -1.35]} rotation={[0, -0.34, 0]} />
 
-      <Table
-        position={[-0.296, 0, 0.025]}
-        rotation={[0, 0.2617993877991494, 0]}
-      />
-      <Book
-        position={[-0.28, 0.26, -0.01]}
-        rotation={[0, 0.9424777960769378, 0]}
-      />
+      <Table position={[-0.296, 0, 0.025]} rotation={[0, 0.26, 0]} />
+      <Book position={[-0.28, 0.26, -0.01]} rotation={[0, 0.94, 0]} />
       <WineGlass position={[-0.22, 0.24, 0.07]} />
-      <Candle position={[-0.41, 0.01, -0.34]} />
+
+      <Candle position={[0.42, 0.01, -0.52]} />
+      <Candle position={[-0.27, 0.01, 0.25]} />
+      <RosePetals
+        position={[0.03, 0.28, 0.03]}
+        seed={10}
+        scale={[0.44, 1, 0.67]}
+      />
+      <RosePetals position={[0.48, 0.01, -0.52]} seed={1} />
+      <RosePetals
+        position={[-0.18, 0.01, -0.77]}
+        seed={2}
+        scale={[1.15, 1, 1.03]}
+        rotation={[0, -0.87, 0]}
+      />
+      <RosePetals
+        position={[-0.75, 0.01, -0.09]}
+        seed={3}
+        scale={[1.15, 1, 1.03]}
+      />
+      <RosePetals
+        position={[-0.41, 0.01, 0.62]}
+        seed={4}
+        scale={[1.15, 1, 1.03]}
+      />
+      <RosePetals
+        position={[0.34, 0.01, 0.81]}
+        seed={5}
+        scale={[1.15, 1, 1.03]}
+        rotation={[0, 0.069, 0]}
+      />
+      <RosePetals
+        position={[0.81, 0.01, 0.22]}
+        seed={6}
+        scale={[1.15, 1, 1.03]}
+      />
     </Room>
   )
 }
 
-export function useWallTileTexture() {
+function useWallTileTexture() {
   return useMemo(() => {
     // Subway tile: 2:1 ratio — 64x32 canvas
     const tw = 64
@@ -89,7 +140,7 @@ export function useWallTileTexture() {
   }, [])
 }
 
-export function useBathroomTileTexture({
+function useBathroomTileTexture({
   tileSize = 32,
   tilesPerUnit = 4,
   groutColor = '#383831',

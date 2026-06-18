@@ -18,12 +18,6 @@ export function Light({
         intensity={intensity}
         color={color ?? '#aa993a'}
         shadow-bias={-0.01}
-        // shadow-camera-top={300}
-        // shadow-camera-near={0.5}
-        // shadow-camera-far={500}
-        // shadow-camera-bottom={-300}
-        // shadow-camera-left={-300}
-        // shadow-camera-right={300}
       />
 
       <mesh position={[0, 0.05, 0]}>

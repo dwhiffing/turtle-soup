@@ -12,7 +12,7 @@ export function Bathtub(props: {
   return (
     <RigidBody type="fixed" colliders={false}>
       <group {...props} dispose={null}>
-        <CuboidCollider position={[0.5, 0, 0]} args={[0.7, 2, 1.5]} />
+        <CuboidCollider position={[0.5, 0, 0]} args={[0.5, 1.5, 1.3]} />
 
         <group position={[0.013, 0.672, 0]} scale={[0.862, 0.511, 1.661]}>
           <mesh

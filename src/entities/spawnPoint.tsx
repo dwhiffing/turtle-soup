@@ -3,12 +3,15 @@ import { gameStore } from '../gameStore'
 
 export function SpawnPoint({
   position = [0, 0.1, 0],
+  rotation = [0, 0, 0],
 }: {
   position?: [number, number, number]
+  rotation?: [number, number, number]
 }) {
   useEffect(() => {
     gameStore.getState().setSpawnPosition(position)
-  }, [position[0], position[1], position[2]])
+    gameStore.getState().setSpawnRotationY(rotation[1])
+  }, [position[0], position[1], position[2], rotation[1]])
 
   return (
     <group position={position}>

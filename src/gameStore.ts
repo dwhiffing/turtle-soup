@@ -7,9 +7,11 @@ interface GameState {
   pendingLevel: number
   allowMovement: boolean
   spawnPosition: [number, number, number]
+  spawnRotationY: number
   setLevel: (level: number) => void
   setAllowMovement: (allow: boolean) => void
   setSpawnPosition: (pos: [number, number, number]) => void
+  setSpawnRotationY: (rotY: number) => void
   nextLevel: () => void
   resetGame: () => void
 }
@@ -19,6 +21,7 @@ const initialState = {
   pendingLevel: STARTING_LEVEL,
   allowMovement: false,
   spawnPosition: [0, 0.1, 0] as [number, number, number],
+  spawnRotationY: 0,
 }
 
 export const gameStore = createStore<GameState>((set, get) => ({
@@ -31,5 +34,6 @@ export const gameStore = createStore<GameState>((set, get) => ({
   setLevel: () => set(() => ({ level: get().pendingLevel, pendingLevel: -1 })),
   setAllowMovement: (allow: boolean) => set(() => ({ allowMovement: allow })),
   setSpawnPosition: (pos: [number, number, number]) => set(() => ({ spawnPosition: pos })),
+  setSpawnRotationY: (rotY: number) => set(() => ({ spawnRotationY: rotY })),
   resetGame: () => set(() => initialState),
 }))

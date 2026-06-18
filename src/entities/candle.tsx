@@ -6,7 +6,7 @@ import { type PointLight } from 'three'
 const BRASS_COLOR = '#b5922a'
 const BRASS_DARK = '#7a5f10'
 const WAX_COLOR = '#f0e6c8'
-const FLAME_COLOR = '#ffcc44'
+const FLAME_COLOR = '#ff5d12'
 
 export function Candle({
   position = [0, 0, 0],
@@ -24,7 +24,7 @@ export function Candle({
   const baseR = 0.1 * s
   const baseH = 0.008 * s
   const stemR = 0.008 * s
-  const stemH = 0.75 * s
+  const stemH = 0.85 * s
   const cupR = 0.03 * s
   const cupH = 0.02 * s
   const stemY = baseH + stemH / 2
@@ -35,7 +35,7 @@ export function Candle({
   const candleH = 0.09 * s
   const candleY = cupY + cupH / 2 + candleH / 2
   const wickH = 0.012 * s
-  const flameY = candleY + candleH / 2 + wickH + 0.008 * s
+  const flameY = candleY + candleH / 2 + wickH + 0.013 * s
   const totalH = flameY + 0.015 * s
 
   useFrame(({ clock }) => {
@@ -43,19 +43,19 @@ export function Candle({
     const t = clock.getElapsedTime()
     // Flicker: layered noise via sin at different frequencies
     const flicker =
-      0.85 +
-      Math.sin(t * 1.7) * 0.07 +
-      Math.sin(t * 13.3 + 1.2) * 0.05 +
-      Math.sin(t * 2.1 + 0.5) * 0.03
-    lightRef.current.intensity = 1.2 * flicker
-    lightRef.current.distance = 1.8 * flicker
+      0.9 +
+      Math.sin(t * 1) * 0.07 +
+      Math.sin(t * 4 + 1.2) * 0.05 +
+      Math.sin(t * 2 + 0.5) * 0.05
+    lightRef.current.intensity = 0.8 * flicker
+    lightRef.current.distance = 0.8 * flicker
   })
 
   return (
     <RigidBody type="fixed" colliders={false}>
       <group position={position} rotation={rotation} dispose={null}>
         <CuboidCollider
-          args={[baseR, totalH / 2, baseR]}
+          args={[baseR / 3, totalH / 2, baseR / 3]}
           position={[0, totalH / 2, 0]}
         />
 
@@ -89,15 +89,6 @@ export function Candle({
             side={2}
           />
         </mesh>
-        {/* Cup rim */}
-        <mesh position={[0, cupY + cupH / 2, 0]}>
-          <torusGeometry args={[cupR, stemR * 0.6, 8, 16]} />
-          <meshStandardMaterial
-            color={BRASS_COLOR}
-            roughness={0.4}
-            metalness={0.8}
-          />
-        </mesh>
 
         {/* Candle body */}
         <mesh castShadow receiveShadow position={[0, candleY, 0]}>
@@ -117,7 +108,7 @@ export function Candle({
 
         {/* Flame */}
         <mesh position={[0, flameY, 0]}>
-          <coneGeometry args={[0.008 * s, 0.022 * s, 6]} />
+          <coneGeometry args={[0.012 * s, 0.03 * s, 3]} />
           <meshStandardMaterial
             color={FLAME_COLOR}
             emissive={FLAME_COLOR}
@@ -134,9 +125,9 @@ export function Candle({
           ref={lightRef}
           position={[0, flameY, 0]}
           color="#ff9922"
-          intensity={1.2}
-          distance={1.8}
-          decay={2}
+          intensity={1.5}
+          distance={2}
+          decay={0.5}
           shadow-bias={-0.02}
           castShadow
         />

@@ -55,7 +55,7 @@ const Fade = ({
   onFinish: () => void
 }) => {
   const [firstRender, setFirstRender] = useState(true)
-  const dur = DEBUG || firstRender ? 1 : 2500
+  const dur = DEBUG || firstRender ? 500 : 2500
   useEffect(() => {
     if (!on) return
     setFirstRender(false)
