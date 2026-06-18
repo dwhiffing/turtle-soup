@@ -29,7 +29,7 @@ canvas {
   div {
     width: 5px;
     height: 5px;
-    background-color: white;
-    border-radius: 100%;
+    background-color: #fff4;
+    /* border-radius: 100%; */
   }
 }

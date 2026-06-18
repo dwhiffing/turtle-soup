@@ -7,7 +7,7 @@ export function CanvasProvider({ children }: { children?: React.ReactNode }) {
   return (
     <RootProviders>
       {children}
-      <ambientLight color="#936a1e" intensity={40} />
+      <ambientLight color="#936a1e" intensity={0.5} />
     </RootProviders>
   )
 }

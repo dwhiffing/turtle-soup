@@ -1,5 +1,11 @@
-import { useRef } from 'react'
-import { BoxGeometry, BufferAttribute, type Object3D } from 'three'
+import { useRef, useMemo } from 'react'
+import {
+  BoxGeometry,
+  BufferAttribute,
+  CanvasTexture,
+  RepeatWrapping,
+  type Object3D,
+} from 'three'
 import { CuboidCollider } from '@react-three/rapier'
 
 export const roomHeight = 1.5
@@ -8,6 +14,8 @@ export function Room(props: {
   position: [number, number, number]
   children?: React.ReactNode
   hideCeiling?: boolean
+  floorTexture?: CanvasTexture
+  wallTexture?: CanvasTexture
 }) {
   const ref = useRef<Object3D>(null)
   const [rw, rh, rd] = [4, roomHeight, 4]
@@ -18,18 +26,45 @@ export function Room(props: {
 
   return (
     <group ref={ref} position={props.position}>
-      <Plane key="floor" meshArgs={[rw, t, rd]} position={[0, 0, 0]} />
+      <Plane
+        key="floor"
+        meshArgs={[rw, t, rd]}
+        position={[0, 0, 0]}
+        texture={props.floorTexture}
+      />
       {!props.hideCeiling && (
         <Plane
           key="ceiling"
           meshArgs={[rw, t * 2, rd]}
           position={[0, rh + t, 0]}
+          texture={props.floorTexture}
+          flipNormal
         />
       )}
-      <Plane key="north" meshArgs={[rw, rh, t * 2]} position={[0, h, d - t]} />
-      <Plane key="south" meshArgs={[rw, rh, t * 2]} position={[0, h, -d + t]} />
-      <Plane key="east" meshArgs={[t * 2, rh, rd]} position={[w - t, h, 0]} />
-      <Plane key="west" meshArgs={[t * 2, rh, rd]} position={[-w + t, h, 0]} />
+      <Plane
+        key="north"
+        meshArgs={[rw, rh, t * 2]}
+        position={[0, h, d - t]}
+        texture={props.wallTexture}
+      />
+      <Plane
+        key="south"
+        meshArgs={[rw, rh, t * 2]}
+        position={[0, h, -d + t]}
+        texture={props.wallTexture}
+      />
+      <Plane
+        key="east"
+        meshArgs={[t * 2, rh, rd]}
+        position={[w - t, h, 0]}
+        texture={props.wallTexture}
+      />
+      <Plane
+        key="west"
+        meshArgs={[t * 2, rh, rd]}
+        position={[-w + t, h, 0]}
+        texture={props.wallTexture}
+      />
       {props.children}
     </group>
   )
@@ -38,9 +73,13 @@ export function Room(props: {
 function Plane({
   meshArgs,
   position,
+  texture,
+  flipNormal,
 }: {
   meshArgs: [number, number, number]
   position: [number, number, number]
+  texture?: CanvasTexture
+  flipNormal?: boolean
 }) {
   return (
     <>
@@ -48,9 +87,17 @@ function Plane({
         args={meshArgs.map((n) => n / 2) as [number, number, number]}
         position={position}
       />
-      <mesh castShadow receiveShadow position={position}>
+      <mesh castShadow receiveShadow position={position} rotation={flipNormal ? [Math.PI, 0, 0] : [0, 0, 0]}>
         <primitive object={getBoxGeometry(...meshArgs, 2)} />
-        <meshStandardMaterial color="#222" />
+        {texture ? (
+          <meshStandardMaterial
+            map={texture}
+            roughness={0.4}
+            metalness={0.05}
+          />
+        ) : (
+          <meshStandardMaterial color="#222" />
+        )}
       </mesh>
     </>
   )

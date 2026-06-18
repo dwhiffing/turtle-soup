@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { PerformanceMonitor, Preload } from '@react-three/drei'
+import { Preload } from '@react-three/drei'
 import { Controller } from './system/controller'
 import { RootProviders } from './system'
 import { gameStore } from './gameStore'
@@ -22,7 +22,7 @@ export function Game() {
 
   return (
     <>
-      <Canvas dpr={0.2} shadows="soft" gl={{ antialias: false }}>
+      <Canvas dpr={0.25} shadows="soft" gl={{ antialias: false }}>
         <Preload all />
 
         <RootProviders>

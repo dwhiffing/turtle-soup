@@ -3,9 +3,11 @@ import { roomHeight } from './room'
 export function Light({
   position = [0, 0, 0],
   color,
+  intensity = 4,
 }: {
   position?: [number, number, number]
   color?: string
+  intensity?: number
 }) {
   return (
     <group position={[position[0], roomHeight - 0.1, position[2]]}>
@@ -13,7 +15,7 @@ export function Light({
         castShadow
         receiveShadow
         distance={5}
-        intensity={10}
+        intensity={intensity}
         color={color ?? '#aa993a'}
         shadow-bias={-0.01}
         // shadow-camera-top={300}

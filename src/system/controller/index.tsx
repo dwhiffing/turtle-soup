@@ -4,19 +4,16 @@ import { type Object3D } from 'three'
 import { Controllable, Mesh, PhysicsBody } from '../traits'
 import { PerspectiveCamera, PointerLockControls } from '@react-three/drei'
 import { RigidBody, CylinderCollider } from '@react-three/rapier'
+import { useStore } from 'zustand'
+import { gameStore } from '../../gameStore'
 
-export function Controller({
-  level,
-  position,
-}: {
-  level: number
-  position?: [number, number, number]
-}) {
+export function Controller({ level }: { level: number }) {
   const world = useWorld()
   const bodyRef = useRef<any>(null)
   const perspCamRef = useRef<any>(null)
   const ref = useRef<Object3D>(null)
-  const [x, y, z] = position ?? [0, 0.1, 0]
+  const spawnPosition = useStore(gameStore, (s) => s.spawnPosition)
+  const [x, y, z] = spawnPosition
 
   useEffect(() => {
     bodyRef.current?.setTranslation({ x: x, y: y, z: z }, true)
