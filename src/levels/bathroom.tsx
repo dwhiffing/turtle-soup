@@ -1,17 +1,17 @@
 import React, { useMemo } from 'react'
 import { Room } from '../entities/room'
 import { Light } from '../entities/light'
-import Bathtub from '../entities/bathtub'
-import FoldingChair from '../entities/foldingChair'
+import Bathtub from '../entities/bathroom/bathtub'
+import FoldingChair from '../entities/bathroom/foldingChair'
 import { CanvasTexture, RepeatWrapping } from 'three'
-import Table from '../entities/table'
+import Table from '../entities/bathroom/table'
 import SpawnPoint from '../entities/spawnPoint'
-import Book from '../entities/book'
-import WineGlass from '../entities/wineGlass'
-import Candle from '../entities/candle'
-import RosePetals from '../entities/rosePetals'
+import Book from '../entities/bathroom/book'
+import WineGlass from '../entities/bathroom/wineGlass'
+import Candle from '../entities/bathroom/candle'
+import RosePetals from '../entities/bathroom/rosePetals'
 
-export function LevelOne() {
+export function Bathroom() {
   const floorTexture = useBathroomTileTexture()
   const wallTexture = useWallTileTexture()
   return (
