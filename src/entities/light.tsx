@@ -15,9 +15,7 @@ export function Light({
         distance={5}
         intensity={10}
         color={color ?? '#aa993a'}
-        shadow-bias={-0.007}
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
+        shadow-bias={-0.01}
         // shadow-camera-top={300}
         // shadow-camera-near={0.5}
         // shadow-camera-far={500}
