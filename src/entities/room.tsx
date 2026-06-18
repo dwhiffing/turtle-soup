@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { BoxGeometry, BufferAttribute, type Object3D } from 'three'
 import { CuboidCollider } from '@react-three/rapier'
 
-export const roomHeight = 1
+export const roomHeight = 1.5
 
 export function Room(props: {
   position: [number, number, number]
@@ -10,7 +10,7 @@ export function Room(props: {
   hideCeiling?: boolean
 }) {
   const ref = useRef<Object3D>(null)
-  const [rw, rh, rd] = [2, roomHeight, 2]
+  const [rw, rh, rd] = [4, roomHeight, 4]
   const w = rw / 2
   const d = rd / 2
   const h = rh / 2

@@ -13,10 +13,17 @@ export function Light({
         castShadow
         receiveShadow
         distance={5}
-        intensity={50}
-        color={color ?? '#936a1e'}
+        intensity={10}
+        color={color ?? '#aa993a'}
+        shadow-bias={-0.007}
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
+        // shadow-camera-top={300}
+        // shadow-camera-near={0.5}
+        // shadow-camera-far={500}
+        // shadow-camera-bottom={-300}
+        // shadow-camera-left={-300}
+        // shadow-camera-right={300}
       />
 
       <mesh position={[0, 0.05, 0]}>

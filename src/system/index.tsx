@@ -4,6 +4,7 @@ import { WorldProvider } from 'koota/react'
 import { createContext, use, useMemo, type ReactNode } from 'react'
 import { controllerInputSystem } from './controller/system'
 import { Physics } from '@react-three/rapier'
+import { DEBUG_PHYSICS } from '../constants'
 
 const NestedCheck = createContext(false)
 export function RootProviders({ children }: { children: ReactNode }) {
@@ -19,7 +20,9 @@ export function RootProviders({ children }: { children: ReactNode }) {
   return (
     <WorldProvider world={world}>
       <NestedCheck value>
-        <Physics gravity={[0, -9.81, 0]}>{children}</Physics>
+        <Physics gravity={[0, -9.81, 0]} debug={DEBUG_PHYSICS}>
+          {children}
+        </Physics>
       </NestedCheck>
     </WorldProvider>
   )

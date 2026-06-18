@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 import { type Object3D } from 'three'
 import { Controllable, Mesh, PhysicsBody } from '../traits'
 import { PerspectiveCamera, PointerLockControls } from '@react-three/drei'
-import { RigidBody, CapsuleCollider } from '@react-three/rapier'
+import { RigidBody, CylinderCollider } from '@react-three/rapier'
 
 export function Controller({
   level,
@@ -45,7 +45,7 @@ export function Controller({
         type="dynamic"
         position={[x, y, z]}
         mass={1}>
-        <CapsuleCollider args={[0.125, 0.2]} />
+        <CylinderCollider args={[0.325, 0.2]} />
         <PerspectiveCamera
           ref={perspCamRef}
           makeDefault
