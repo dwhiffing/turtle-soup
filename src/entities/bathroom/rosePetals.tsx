@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { RigidBody } from '@react-three/rapier'
 import { Shape } from 'three'
+import { makeRng } from '../../utils/rng'
 
 function makePetalShape(w: number, h: number): Shape {
   const shape = new Shape()
@@ -27,11 +28,7 @@ function generatePetals(
   seed: number,
 ): PetalData[] {
   const petals: PetalData[] = []
-  let s = seed
-  const rng = () => {
-    s = (s * 1664525 + 1013904223) & 0xffffffff
-    return (s >>> 0) / 0xffffffff
-  }
+  const rng = makeRng(seed)
 
   for (let i = 0; i < count; i++) {
     const r = rng() * radius

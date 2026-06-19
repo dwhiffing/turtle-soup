@@ -1,12 +1,12 @@
-import { useRef, useMemo } from 'react'
+import { useRef, Suspense } from 'react'
 import {
   BoxGeometry,
   BufferAttribute,
   CanvasTexture,
-  RepeatWrapping,
   type Object3D,
 } from 'three'
 import { CuboidCollider } from '@react-three/rapier'
+import { Skybox } from './skybox'
 
 export const roomHeight = 1.5
 
@@ -16,6 +16,11 @@ export function Room(props: {
   hideCeiling?: boolean
   floorTexture?: CanvasTexture
   wallTexture?: CanvasTexture
+  skybox?: string
+  skyboxDarken?: boolean
+  skyboxYOffset?: number
+  hideWalls?: boolean
+  customFloor?: React.ReactNode
 }) {
   const ref = useRef<Object3D>(null)
   const [rw, rh, rd] = [4, roomHeight, 4]
@@ -26,13 +31,15 @@ export function Room(props: {
 
   return (
     <group ref={ref} position={props.position}>
-      <Plane
-        key="floor"
-        meshArgs={[rw, t, rd]}
-        position={[0, 0, 0]}
-        texture={props.floorTexture}
-      />
-      {!props.hideCeiling && (
+      {props.customFloor ?? (
+        <Plane
+          key="floor"
+          meshArgs={[rw, t, rd]}
+          position={[0, 0, 0]}
+          texture={props.floorTexture}
+        />
+      )}
+      {!props.hideCeiling && !props.hideWalls && (
         <Plane
           key="ceiling"
           meshArgs={[rw, t * 2, rd]}
@@ -46,25 +53,38 @@ export function Room(props: {
         meshArgs={[rw, rh, t * 2]}
         position={[0, h, d - t]}
         texture={props.wallTexture}
+        colliderOnly={props.hideWalls}
       />
       <Plane
         key="south"
         meshArgs={[rw, rh, t * 2]}
         position={[0, h, -d + t]}
         texture={props.wallTexture}
+        colliderOnly={props.hideWalls}
       />
       <Plane
         key="east"
         meshArgs={[t * 2, rh, rd]}
         position={[w - t, h, 0]}
         texture={props.wallTexture}
+        colliderOnly={props.hideWalls}
       />
       <Plane
         key="west"
         meshArgs={[t * 2, rh, rd]}
         position={[-w + t, h, 0]}
         texture={props.wallTexture}
+        colliderOnly={props.hideWalls}
       />
+      {props.skybox && (
+        <Suspense>
+          <Skybox
+            url={props.skybox}
+            darken={props.skyboxDarken}
+            yOffset={props.skyboxYOffset}
+          />
+        </Suspense>
+      )}
       {props.children}
     </group>
   )
@@ -75,11 +95,13 @@ function Plane({
   position,
   texture,
   flipNormal,
+  colliderOnly,
 }: {
   meshArgs: [number, number, number]
   position: [number, number, number]
   texture?: CanvasTexture
   flipNormal?: boolean
+  colliderOnly?: boolean
 }) {
   return (
     <>
@@ -87,18 +109,24 @@ function Plane({
         args={meshArgs.map((n) => n / 2) as [number, number, number]}
         position={position}
       />
-      <mesh castShadow receiveShadow position={position} rotation={flipNormal ? [Math.PI, 0, 0] : [0, 0, 0]}>
-        <primitive object={getBoxGeometry(...meshArgs, 2)} />
-        {texture ? (
-          <meshStandardMaterial
-            map={texture}
-            roughness={0.4}
-            metalness={0.05}
-          />
-        ) : (
-          <meshStandardMaterial color="#222" />
-        )}
-      </mesh>
+      {!colliderOnly && (
+        <mesh
+          castShadow
+          receiveShadow
+          position={position}
+          rotation={flipNormal ? [Math.PI, 0, 0] : [0, 0, 0]}>
+          <primitive object={getBoxGeometry(...meshArgs, 2)} />
+          {texture ? (
+            <meshStandardMaterial
+              map={texture}
+              roughness={0.4}
+              metalness={0.05}
+            />
+          ) : (
+            <meshStandardMaterial color="#222" />
+          )}
+        </mesh>
+      )}
     </>
   )
 }
