@@ -17,7 +17,9 @@ export function Room(props: {
   floorTexture?: CanvasTexture
   wallTexture?: CanvasTexture
   skybox?: string
-  skyboxDarken?: boolean
+  skyboxDarken?: boolean | number
+  skyboxTint?: string
+  skyboxTintAmount?: number
   skyboxYOffset?: number
   hideWalls?: boolean
   customFloor?: React.ReactNode
@@ -81,6 +83,8 @@ export function Room(props: {
           <Skybox
             url={props.skybox}
             darken={props.skyboxDarken}
+            tint={props.skyboxTint}
+            tintAmount={props.skyboxTintAmount}
             yOffset={props.skyboxYOffset}
           />
         </Suspense>
