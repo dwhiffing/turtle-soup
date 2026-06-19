@@ -50,12 +50,12 @@ export function Bathroom() {
       />
       <FoldingChair position={[0.27, 0.01, -1.35]} rotation={[0, -0.34, 0]} />
 
-      <Table position={[-0.296, 0, 0.025]} rotation={[0, 0.26, 0]} />
-      <Book position={[-0.28, 0.26, -0.01]} rotation={[0, 0.94, 0]} />
-      <WineGlass position={[-0.22, 0.24, 0.07]} />
+      <Table position={[-0.26, 0, 0.08]} rotation={[0, 0.26, 0]} />
+      <Book position={[-0.27, 0.26, 0.08]} rotation={[0, -0.7180627893946133, 0]} />
+      <WineGlass position={[-0.19, 0.24, 0.13]} />
 
-      <Candle position={[0.42, 0.01, -0.52]} />
-      <Candle position={[-0.27, 0.01, 0.25]} />
+      <Candle position={[-0.32, 0.01, -0.31]} />
+      <Candle position={[0.69, 0.01, -0.18]} rotation={[1.9914890397925997e-17, -0.8726646259971644, 1.458481679439087e-17]} />
       <RosePetals
         position={[0.03, 0.28, 0.03]}
         seed={10}

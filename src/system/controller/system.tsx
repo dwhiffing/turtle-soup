@@ -90,7 +90,7 @@ function moveEntities(world: World) {
     if (_moveVec.lengthSq() > 0) _moveVec.normalize()
 
     const phys = entity.get(PhysicsBody)?.api as any
-    const speed = 0.5
+    const speed = 0.75
     const lInvel = { x: _moveVec.x * speed, y: 0, z: _moveVec.z * speed }
     phys.current.setLinvel(lInvel, true)
   }
