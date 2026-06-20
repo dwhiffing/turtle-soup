@@ -52,7 +52,7 @@ export function Candle({
   const baseR = 0.12 * s
   const baseH = 0.01 * s
   const stemR = 0.01 * s
-  const stemH = 0.7 * s
+  const stemH = 1 * s
   const stemY = baseH + stemH / 2
 
   // Horizontal arm

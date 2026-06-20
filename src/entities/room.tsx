@@ -23,9 +23,10 @@ export function Room(props: {
   skyboxYOffset?: number
   hideWalls?: boolean
   customFloor?: React.ReactNode
+  roomSize?: number
 }) {
   const ref = useRef<Object3D>(null)
-  const [rw, rh, rd] = [4, roomHeight, 4]
+  const [rw, rh, rd] = [props.roomSize ?? 4, roomHeight, props.roomSize ?? 4]
   const w = rw / 2
   const d = rd / 2
   const h = rh / 2

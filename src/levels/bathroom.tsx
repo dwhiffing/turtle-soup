@@ -20,7 +20,7 @@ export function Bathroom() {
       position={[0, 0, 0]}
       floorTexture={floorTexture}
       wallTexture={wallTexture}>
-      <SpawnPoint position={[-1.2, 0.1, 1.74]} rotation={[0, 2.4, 0]} />
+      <SpawnPoint position={[-1.16, 0.1, 1.64]} rotation={[0, 2.4, 0]} />
       <Light position={[0, 0, 0]} intensity={0.4} color="#ff9922" />
       <ambientLight color="#936a1e" intensity={0.5} />
 
@@ -56,10 +56,7 @@ export function Bathroom() {
       <WineGlass position={[-0.19, 0.24, 0.13]} />
 
       <Candle position={[-0.32, 0.01, -0.31]} />
-      <Candle
-        position={[0.69, 0.01, -0.18]}
-        rotation={[1.99 - 17, -0.87, 1.45]}
-      />
+      <Candle position={[0.69, 0.01, -0.18]} rotation={[0, -1.87, 0]} />
       <RosePetals
         position={[0.03, 0.28, 0.03]}
         seed={10}

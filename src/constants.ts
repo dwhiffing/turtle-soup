@@ -1,3 +1,3 @@
-export const STARTING_LEVEL = 3
-export const DEBUG = true
+export const STARTING_LEVEL = 1
+export const DEBUG = false
 export const DEBUG_PHYSICS = false

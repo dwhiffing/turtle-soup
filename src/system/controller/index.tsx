@@ -46,7 +46,7 @@ export function Controller({ level }: { level: number }) {
         type="dynamic"
         position={[x, y, z]}
         mass={1}>
-        <CylinderCollider args={[0.3, 0.15]} />
+        <CylinderCollider args={[0.45, 0.15]} />
         <PerspectiveCamera
           ref={perspCamRef}
           makeDefault
