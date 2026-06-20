@@ -28,7 +28,6 @@ export function Game() {
         <RootProviders>
           <Controller level={level} />
           <Level level={level} />
-          <ambientLight color="#936a1e" intensity={0.5} />
         </RootProviders>
       </Canvas>
       <div className="crosshair">

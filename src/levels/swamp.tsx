@@ -18,6 +18,7 @@ export function Swamp() {
       <SpawnPoint position={[-1.2, 0.1, 1.74]} rotation={[0, 2.4, 0]} />
 
       <ambientLight color="#1a2533" intensity={20} />
+      <ambientLight color="#936a1e" intensity={0.5} />
       <pointLight
         color="#72ad2e"
         distance={10}

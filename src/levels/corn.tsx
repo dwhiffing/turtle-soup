@@ -60,7 +60,8 @@ export function CornMaze() {
       <CornRow position={[-0.88, 0, -2.53]} />
       <CornRow position={[-1.23, 0, -3.16]} />
       <CornRow position={[-0.93, 0, 0.12]} />
-      <CornRow position={[-3.29, 0, -0.35]} /><CornRow position={[-2.7, 0, 1.14]} />
+      <CornRow position={[-3.29, 0, -0.35]} />
+      <CornRow position={[-2.7, 0, 1.14]} />
       <CornRow position={[-2.02, 0, 0.73]} />
       <CornRow position={[-2.08, 0, 0.06]} />
       <CornRow position={[-2.73, 0, -0.68]} />
@@ -70,6 +71,7 @@ export function CornMaze() {
       <CornRow position={[1.3, 0, 1.51]} />
       <CornRow position={[-0.3, 0, 0.67]} />
       <CornRow position={[1.91, 0, -0.19]} />
+      <ambientLight color="#936a1e" intensity={0.5} />
       <ambientLight intensity={0.6} />
       <pointLight
         distance={20}
