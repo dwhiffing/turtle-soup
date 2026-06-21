@@ -5,7 +5,7 @@ export function Bed({ position }: { position: [number, number, number] }) {
   return (
     <RigidBody type="fixed" colliders={false}>
       <group position={position} scale={[0.9, 0.9, 0.9]}>
-        <CuboidCollider args={[0.43, 0.2, 0.75]} position={[0, 0, -0]} />
+        <CuboidCollider args={[0.43, 0.2, 0.8]} position={[0, 0, 0.1]} />
         {/* Frame - footboard */}
         <mesh position={[0, 0.21, 1.04]} castShadow receiveShadow>
           <boxGeometry args={[0.92, 0.42, 0.06]} />

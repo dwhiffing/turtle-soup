@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import { Preload } from '@react-three/drei'
 import { Controller } from './system/controller'
 import { RootProviders } from './system'
+import { FootstepProvider } from './system/footsteps'
 import { gameStore } from './gameStore'
 import { useStore } from 'zustand'
 import { Level } from './levels'
@@ -25,10 +26,12 @@ export function Game() {
       <Canvas dpr={0.25} shadows="soft" gl={{ antialias: false }}>
         <Preload all />
 
-        <RootProviders>
-          <Controller level={level} />
-          <Level level={level} />
-        </RootProviders>
+        <FootstepProvider>
+          <RootProviders>
+            <Controller level={level} />
+            <Level level={level} />
+          </RootProviders>
+        </FootstepProvider>
       </Canvas>
       <div className="crosshair">
         <div />

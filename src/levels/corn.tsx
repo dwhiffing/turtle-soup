@@ -4,6 +4,7 @@ import CornRow from '../entities/corn/cornStalk'
 import { SpawnPoint } from '../entities/spawnPoint'
 import GroundFloor from '../entities/corn/groundFloor'
 import Scarecrow from '../entities/corn/scarecrow'
+import { dirtFootstep, FootstepSound } from '../system/footsteps'
 
 export function CornMaze() {
   return (
@@ -17,6 +18,8 @@ export function CornMaze() {
       hideCeiling={window.triplex}
       position={[0, 0, 0]}
       customFloor={<GroundFloor />}>
+      <FootstepSound sound={dirtFootstep} />
+
       <SpawnPoint position={[0.14, 0.1, 0.3]} rotation={[-0.1, 2.34, 0]} />
       <Scarecrow position={[-1.93, 0, 1.54]} />
       <Scarecrow position={[1.3, 0, 2.01]} />

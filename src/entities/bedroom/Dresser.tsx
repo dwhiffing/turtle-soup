@@ -11,7 +11,7 @@ export function Dresser({
   return (
     <RigidBody type="fixed" colliders={false}>
       <group position={position} rotation={rotation}>
-        <CuboidCollider args={[0.33, 0.3, 0.15]} position={[0, 0.2, 0.1]} />
+        <CuboidCollider args={[0.2, 0.2, 0.1]} position={[0, 0.2, -0.1]} />
         {/* Main body */}
         <mesh position={[0, 0.25, -0.1]} castShadow receiveShadow>
           <boxGeometry args={[0.5, 0.5, 0.2]} />

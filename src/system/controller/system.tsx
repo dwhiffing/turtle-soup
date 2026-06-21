@@ -50,6 +50,15 @@ function initKeyboardListeners() {
   })
 }
 
+export function isMovementKeyDown() {
+  return (
+    keys.has('w') || keys.has('arrowup') ||
+    keys.has('s') || keys.has('arrowdown') ||
+    keys.has('a') || keys.has('arrowleft') ||
+    keys.has('d') || keys.has('arrowright')
+  )
+}
+
 export const controllerInputSystem = (world: World, _delta: number) => {
   initKeyboardListeners()
 

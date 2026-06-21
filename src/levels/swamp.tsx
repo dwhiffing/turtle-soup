@@ -6,6 +6,7 @@ import LilyPads from '../entities/swamp/lilyPads'
 import Bush from '../entities/swamp/bush'
 import { StickBundles } from '../entities/swamp/sticks'
 import { Trees } from '../entities/swamp/tree'
+import { FootstepSound, swampFootstep } from '../system/footsteps'
 
 export function Swamp() {
   return (
@@ -15,6 +16,7 @@ export function Swamp() {
       skyboxDarken
       hideWalls
       customFloor={<WaterFloor />}>
+      <FootstepSound sound={swampFootstep} />
       <SpawnPoint position={[-1.2, 0.1, 1.74]} rotation={[0, 2.4, 0]} />
 
       <ambientLight color="#1a2533" intensity={20} />

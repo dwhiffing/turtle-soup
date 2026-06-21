@@ -10,6 +10,7 @@ import { BedroomWindow } from '../entities/bedroom/bedroomWindow'
 import { Nightstand } from '../entities/bedroom/nightstand'
 import { Bed } from '../entities/bedroom/bed'
 import { TableLamp } from '../entities/bedroom/tableLamp'
+import { carpetFootstep, FootstepSound } from '../system/footsteps'
 
 export function Bedroom() {
   const wallTexture = useBlueWallTexture()
@@ -30,6 +31,7 @@ export function Bedroom() {
         </>
       }>
       <NightSkybox />
+      <FootstepSound sound={carpetFootstep} />
       <SpawnPoint position={[-0.82, 0.1, 0.93]} rotation={[0, Math.PI, 0]} />
 
       {/* Baseboards */}
