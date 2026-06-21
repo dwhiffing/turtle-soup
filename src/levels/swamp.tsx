@@ -4,9 +4,11 @@ import SpawnPoint from '../entities/spawnPoint'
 import WaterFloor from '../entities/waterFloor'
 import LilyPads from '../entities/swamp/lilyPads'
 import Bush from '../entities/swamp/bush'
+import { Cattail } from '../entities/swamp/cattail'
 import { StickBundles } from '../entities/swamp/sticks'
 import { Trees } from '../entities/swamp/tree'
 import { FootstepSound, swampFootstep } from '../system/footsteps'
+import { LocomotionConfig } from '../system'
 
 export function Swamp() {
   return (
@@ -17,7 +19,14 @@ export function Swamp() {
       hideWalls
       customFloor={<WaterFloor />}>
       <FootstepSound sound={swampFootstep} />
-      <SpawnPoint position={[-1.2, 0.1, 1.74]} rotation={[0, 2.4, 0]} />
+      <LocomotionConfig
+        speed={0.4}
+        bobAmplitude={0.03}
+        bobFrequency={0.8}
+        cameraHeight={-0.1}
+      />
+
+      <SpawnPoint position={[-0.96, 0.1, 1.49]} rotation={[0, 2.4, 0]} />
 
       <ambientLight color="#1a2533" intensity={20} />
       <pointLight
@@ -96,6 +105,13 @@ export function Swamp() {
       <StickBundles position={[0.2, 0, 2.8]} seed={25} />
       <StickBundles position={[0.48, 0, 0.95]} seed={28} />
       <StickBundles position={[3.2, 0, 0.2]} seed={31} />
+      <Cattail position={[2.5, -0.3, 1.27]} flipX />
+      <Cattail position={[-2.57, -0.32, 1.75]} />
+      <Cattail position={[0.18, -0.32, 2.59]} flipX />
+      <Cattail position={[0.26, -0.34, -1.03]} />
+      <Cattail position={[0.95, -0.32, 1.04]} flipX />
+      <Cattail position={[-1.59, -0.3, -1.92]} />
+      <Cattail position={[1.6, -0.34, -3.5]} flipX />
     </Room>
   )
 }

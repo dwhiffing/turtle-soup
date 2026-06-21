@@ -11,6 +11,7 @@ import WineGlass from '../entities/bathroom/wineGlass'
 import Candle from '../entities/bathroom/candle'
 import RosePetals from '../entities/bathroom/rosePetals'
 import { FootstepSound, tileFootstep } from '../system/footsteps'
+import { LocomotionConfig } from '../system'
 
 export function Bathroom() {
   const floorTexture = useBathroomTileTexture()
@@ -25,6 +26,12 @@ export function Bathroom() {
       <SpawnPoint position={[-1.16, 0.1, 1.64]} rotation={[0, 2.4, 0]} />
       <Light position={[0, 0, 0]} intensity={0.4} color="#ff9922" />
       <ambientLight color="#936a1e" intensity={0.5} />
+      <LocomotionConfig
+        speed={0.5}
+        bobAmplitude={0.0175}
+        bobFrequency={1.4}
+        cameraHeight={0.18}
+      />
 
       <Bathtub
         position={[0.05, 0.01, 0.03]}

@@ -11,6 +11,7 @@ import { Nightstand } from '../entities/bedroom/nightstand'
 import { Bed } from '../entities/bedroom/bed'
 import { TableLamp } from '../entities/bedroom/tableLamp'
 import { carpetFootstep, FootstepSound } from '../system/footsteps'
+import { LocomotionConfig } from '../system'
 
 export function Bedroom() {
   const wallTexture = useBlueWallTexture()
@@ -33,6 +34,12 @@ export function Bedroom() {
       <NightSkybox />
       <FootstepSound sound={carpetFootstep} />
       <SpawnPoint position={[-0.82, 0.1, 0.93]} rotation={[0, Math.PI, 0]} />
+      <LocomotionConfig
+        speed={0.75}
+        bobAmplitude={0.0175}
+        bobFrequency={1.4}
+        cameraHeight={0.18}
+      />
 
       {/* Baseboards */}
       {/* North wall */}

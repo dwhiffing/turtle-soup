@@ -96,16 +96,20 @@ export function FootstepSound({
   return null
 }
 
-export const dirtFootstep = makeClipFootstep('/walk-dirt.mp3', [
-  [0.1, 0.8],
-  [0.95, 1.5],
-  [1.8, 2.4],
-  [2.6, 3.3],
-  [3.4, 3.95],
-  [4.1, 4.9],
-  [5, 5.5],
-  [5.7, 6.3],
-])
+export const dirtFootstep = makeClipFootstep(
+  '/walk-dirt.mp3',
+  [
+    [0.1, 0.8],
+    [0.95, 1.5],
+    [1.8, 2.4],
+    [2.6, 3.3],
+    [3.4, 3.95],
+    [4.1, 4.9],
+    [5, 5.5],
+    [5.7, 6.3],
+  ],
+  0.4,
+)
 
 export const woodFootstep = makeClipFootstep('/walk-wood.mp3', [
   [0.1, 0.2],
@@ -115,13 +119,17 @@ export const woodFootstep = makeClipFootstep('/walk-wood.mp3', [
   [4.1, 4.3],
 ])
 
-export const swampFootstep = makeClipFootstep('/walk-swamp.mp3', [
-  [0.1, 0.9],
-  [1.1, 2.05],
-  [2.1, 3.0],
-  [3.1, 4.0],
-  [4.3, 5.2],
-])
+export const swampFootstep = makeClipFootstep(
+  '/walk-swamp.mp3',
+  [
+    [0.1, 0.9],
+    [1.1, 2.05],
+    [2.1, 3.0],
+    [3.1, 4.0],
+    [4.3, 5.2],
+  ],
+  0.2,
+)
 
 export const carpetFootstep = makeClipFootstep('/walk-carpet.mp3', [
   [0.65, 1.1],
@@ -149,10 +157,10 @@ export function tileFootstep(actx: AudioContext) {
   hi.type = 'highpass'
   hi.frequency.value = 2200
   const loGain = actx.createGain()
-  loGain.gain.setValueAtTime(0.14, now)
+  loGain.gain.setValueAtTime(0.28, now)
   loGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07)
   const hiGain = actx.createGain()
-  hiGain.gain.setValueAtTime(0.04, now)
+  hiGain.gain.setValueAtTime(0.08, now)
   hiGain.gain.exponentialRampToValueAtTime(0.001, now + 0.02)
   src.connect(lo).connect(loGain).connect(actx.destination)
   src.connect(hi).connect(hiGain).connect(actx.destination)
