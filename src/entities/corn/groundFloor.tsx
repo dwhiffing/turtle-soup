@@ -5,7 +5,7 @@ import { RepeatWrapping } from 'three'
 const SIZE = 40
 
 export function GroundFloor() {
-  const texture = useTexture('/ground-texture.jpg')
+  const texture = useTexture('/ground-texture.webp')
   texture.wrapS = RepeatWrapping
   texture.wrapT = RepeatWrapping
   texture.repeat.set(100, 100)

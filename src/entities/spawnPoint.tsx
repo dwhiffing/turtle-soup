@@ -9,6 +9,7 @@ export function SpawnPoint({
   rotation?: [number, number, number]
 }) {
   useEffect(() => {
+    if (window.triplex) return
     gameStore.getState().setSpawnPosition(position)
     gameStore.getState().setSpawnRotationY(rotation[1])
   }, [position[0], position[1], position[2], rotation[1]])
@@ -23,5 +24,3 @@ export function SpawnPoint({
     </group>
   )
 }
-
-export default SpawnPoint

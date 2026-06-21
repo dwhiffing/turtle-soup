@@ -7,7 +7,7 @@ export function Bush({
   position?: [number, number, number]
   scale?: number
 }) {
-  const texture = useTexture('/bush-low.png')
+  const texture = useTexture('/bush-low.webp')
 
   return (
     <Billboard

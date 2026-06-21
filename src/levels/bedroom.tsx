@@ -2,7 +2,7 @@ import React, { useMemo } from 'react'
 import { CuboidCollider } from '@react-three/rapier'
 import { CanvasTexture } from 'three'
 import { Room } from '../entities/room'
-import SpawnPoint from '../entities/spawnPoint'
+import { SpawnPoint } from '../entities/spawnPoint'
 import { NightSkybox } from '../entities/bedroom/nightSkybox'
 import { Dresser } from '../entities/bedroom/dresser'
 import { Door } from '../entities/bedroom/door'
@@ -11,7 +11,7 @@ import { Nightstand } from '../entities/bedroom/nightstand'
 import { Bed } from '../entities/bedroom/bed'
 import { TableLamp } from '../entities/bedroom/tableLamp'
 import { carpetFootstep, FootstepSound } from '../system/footsteps'
-import { LocomotionConfig } from '../system'
+import { LocomotionConfig } from '../system/locomotion'
 
 export function Bedroom() {
   const wallTexture = useBlueWallTexture()

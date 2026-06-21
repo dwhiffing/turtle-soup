@@ -1,6 +1,6 @@
 import React from 'react'
 import { Room } from '../entities/room'
-import SpawnPoint from '../entities/spawnPoint'
+import { SpawnPoint } from '../entities/spawnPoint'
 import WaterFloor from '../entities/waterFloor'
 import LilyPads from '../entities/swamp/lilyPads'
 import Bush from '../entities/swamp/bush'
@@ -8,13 +8,13 @@ import { Cattail } from '../entities/swamp/cattail'
 import { StickBundles } from '../entities/swamp/sticks'
 import { Trees } from '../entities/swamp/tree'
 import { FootstepSound, swampFootstep } from '../system/footsteps'
-import { LocomotionConfig } from '../system'
+import { LocomotionConfig } from '../system/locomotion'
 
 export function Swamp() {
   return (
     <Room
       position={[0, 0, 0]}
-      skybox="/swamp-skybox.png"
+      skybox="/swamp-skybox.webp"
       skyboxDarken
       hideWalls
       customFloor={<WaterFloor />}>

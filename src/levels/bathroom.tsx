@@ -5,13 +5,13 @@ import Bathtub from '../entities/bathroom/bathtub'
 import FoldingChair from '../entities/bathroom/foldingChair'
 import { CanvasTexture, RepeatWrapping } from 'three'
 import Table from '../entities/bathroom/table'
-import SpawnPoint from '../entities/spawnPoint'
+import { SpawnPoint } from '../entities/spawnPoint'
 import Book from '../entities/bathroom/book'
 import WineGlass from '../entities/bathroom/wineGlass'
 import Candle from '../entities/bathroom/candle'
 import RosePetals from '../entities/bathroom/rosePetals'
 import { FootstepSound, tileFootstep } from '../system/footsteps'
-import { LocomotionConfig } from '../system'
+import { LocomotionConfig } from '../system/locomotion'
 
 export function Bathroom() {
   const floorTexture = useBathroomTileTexture()

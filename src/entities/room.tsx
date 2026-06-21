@@ -1,22 +1,15 @@
 import { useRef, Suspense } from 'react'
-import {
-  BoxGeometry,
-  BufferAttribute,
-  CanvasTexture,
-  type Object3D,
-} from 'three'
+import { BoxGeometry, BufferAttribute, Texture, type Object3D } from 'three'
 import { CuboidCollider } from '@react-three/rapier'
 import { Skybox } from './skybox'
 import { gameStore } from '../gameStore'
-
-export const roomHeight = 1.5
 
 export function Room(props: {
   position: [number, number, number]
   children?: React.ReactNode
   hideCeiling?: boolean
-  floorTexture?: CanvasTexture
-  wallTexture?: CanvasTexture
+  floorTexture?: Texture
+  wallTexture?: Texture
   skybox?: string
   skyboxDarken?: boolean | number
   skyboxTint?: string
@@ -25,9 +18,20 @@ export function Room(props: {
   hideWalls?: boolean
   customFloor?: React.ReactNode
   roomSize?: number
+  roomHeight?: number
+  wallRoughness?: number
+  wallMetalness?: number
+  wallMaterialProps?: Record<string, unknown>
+  floorRoughness?: number
+  floorMetalness?: number
+  floorMaterialProps?: Record<string, unknown>
 }) {
   const ref = useRef<Object3D>(null)
-  const [rw, rh, rd] = [props.roomSize ?? 4, roomHeight, props.roomSize ?? 4]
+  const [rw, rh, rd] = [
+    props.roomSize ?? 4,
+    props.roomHeight ?? 1.5,
+    props.roomSize ?? 4,
+  ]
   const w = rw / 2
   const d = rd / 2
   const h = rh / 2
@@ -41,6 +45,9 @@ export function Room(props: {
           meshArgs={[rw, t, rd]}
           position={[0, 0, 0]}
           texture={props.floorTexture}
+          roughness={props.floorRoughness}
+          metalness={props.floorMetalness}
+          materialProps={props.floorMaterialProps}
         />
       )}
       {!props.hideCeiling && !props.hideWalls && (
@@ -49,6 +56,9 @@ export function Room(props: {
           meshArgs={[rw, t * 2, rd]}
           position={[0, rh + t, 0]}
           texture={props.floorTexture}
+          roughness={props.floorRoughness}
+          metalness={props.floorMetalness}
+          materialProps={props.floorMaterialProps}
           flipNormal
         />
       )}
@@ -57,6 +67,9 @@ export function Room(props: {
         meshArgs={[rw, rh, t * 2]}
         position={[0, h, d - t]}
         texture={props.wallTexture}
+        roughness={props.wallRoughness}
+        metalness={props.wallMetalness}
+        materialProps={props.wallMaterialProps}
         colliderOnly={props.hideWalls}
         isWall
       />
@@ -65,6 +78,9 @@ export function Room(props: {
         meshArgs={[rw, rh, t * 2]}
         position={[0, h, -d + t]}
         texture={props.wallTexture}
+        roughness={props.wallRoughness}
+        metalness={props.wallMetalness}
+        materialProps={props.wallMaterialProps}
         colliderOnly={props.hideWalls}
         isWall
       />
@@ -73,6 +89,9 @@ export function Room(props: {
         meshArgs={[t * 2, rh, rd]}
         position={[w - t, h, 0]}
         texture={props.wallTexture}
+        roughness={props.wallRoughness}
+        metalness={props.wallMetalness}
+        materialProps={props.wallMaterialProps}
         colliderOnly={props.hideWalls}
         isWall
       />
@@ -81,6 +100,9 @@ export function Room(props: {
         meshArgs={[t * 2, rh, rd]}
         position={[-w + t, h, 0]}
         texture={props.wallTexture}
+        roughness={props.wallRoughness}
+        metalness={props.wallMetalness}
+        materialProps={props.wallMaterialProps}
         colliderOnly={props.hideWalls}
         isWall
       />
@@ -107,20 +129,28 @@ function Plane({
   flipNormal,
   colliderOnly,
   isWall,
+  roughness,
+  metalness,
+  materialProps,
 }: {
   meshArgs: [number, number, number]
   position: [number, number, number]
-  texture?: CanvasTexture
+  texture?: Texture
   flipNormal?: boolean
   colliderOnly?: boolean
   isWall?: boolean
+  roughness?: number
+  metalness?: number
+  materialProps?: Record<string, unknown>
 }) {
   return (
     <>
       <CuboidCollider
         args={meshArgs.map((n) => n / 2) as [number, number, number]}
         position={position}
-        onCollisionEnter={isWall ? () => gameStore.getState().nextLevel() : undefined}
+        onCollisionEnter={
+          isWall ? () => gameStore.getState().nextLevel() : undefined
+        }
       />
       {!colliderOnly && (
         <mesh
@@ -132,8 +162,9 @@ function Plane({
           {texture ? (
             <meshStandardMaterial
               map={texture}
-              roughness={0.4}
-              metalness={0.05}
+              roughness={roughness ?? 0.4}
+              metalness={metalness ?? 0.05}
+              {...(materialProps as any)}
             />
           ) : (
             <meshStandardMaterial color="#222" />

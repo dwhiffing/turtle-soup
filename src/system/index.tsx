@@ -12,37 +12,13 @@ import {
 } from './controller/system'
 import { useFootstepSound } from './footsteps'
 import { Controllable, PhysicsBody } from './traits'
+import {
+  LocomotionContext,
+  LocomotionContextValue,
+  LocomotionOptions,
+} from './locomotion'
 
 const FOOTSTEP_INTERVAL = 0.6
-
-export interface LocomotionOptions {
-  /** Camera Y position at rest */
-  cameraHeight: number
-  /** Walking speed */
-  speed: number
-  /** Bob vertical amplitude in metres */
-  bobAmplitude: number
-  /** Bob cycles per second */
-  bobFrequency: number
-}
-
-interface LocomotionContextValue {
-  get: () => LocomotionOptions
-  set: (opts: LocomotionOptions) => void
-}
-
-const LocomotionContext = createContext<LocomotionContextValue | null>(null)
-
-export function useLocomotion() {
-  return use(LocomotionContext)
-}
-
-/** Drop inside a level to override locomotion settings for that level. */
-export function LocomotionConfig(opts: LocomotionOptions) {
-  const ctx = use(LocomotionContext)
-  if (ctx) ctx.set(opts)
-  return null
-}
 
 const NestedCheck = createContext(false)
 export function RootProviders({ children }: { children: ReactNode }) {

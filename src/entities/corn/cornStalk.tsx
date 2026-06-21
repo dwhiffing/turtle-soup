@@ -4,7 +4,7 @@ import { useTexture } from '@react-three/drei'
 const W = 0.45
 const H = 1.4
 
-export function CornStalk({
+function CornStalk({
   position = [0, 0, 0] as [number, number, number],
   rotation = [0, 0, 0] as [number, number, number],
   scale = 1,
