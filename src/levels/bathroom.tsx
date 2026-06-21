@@ -24,7 +24,7 @@ export function Bathroom() {
       wallTexture={wallTexture}>
       <FootstepSound sound={tileFootstep} />
       <SpawnPoint position={[-1.16, 0.1, 1.64]} rotation={[0, 2.4, 0]} />
-      <Light position={[0, 0, 0]} intensity={0.4} color="#ff9922" />
+      <Light position={[0, 1.5 - 0.1, 0]} intensity={0.4} color="#ff9922" />
       <ambientLight color="#936a1e" intensity={0.5} />
       <LocomotionConfig
         speed={0.5}

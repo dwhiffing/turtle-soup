@@ -1,5 +1,3 @@
-import { roomHeight } from './room'
-
 export function Light({
   position = [0, 0, 0],
   color,
@@ -10,7 +8,7 @@ export function Light({
   intensity?: number
 }) {
   return (
-    <group position={[position[0], roomHeight - 0.1, position[2]]}>
+    <group position={[position[0], position[1], position[2]]}>
       <pointLight
         castShadow
         receiveShadow

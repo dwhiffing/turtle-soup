@@ -7,6 +7,7 @@ import {
 } from 'three'
 import { CuboidCollider } from '@react-three/rapier'
 import { Skybox } from './skybox'
+import { gameStore } from '../gameStore'
 
 export const roomHeight = 1.5
 
@@ -57,6 +58,7 @@ export function Room(props: {
         position={[0, h, d - t]}
         texture={props.wallTexture}
         colliderOnly={props.hideWalls}
+        isWall
       />
       <Plane
         key="south"
@@ -64,6 +66,7 @@ export function Room(props: {
         position={[0, h, -d + t]}
         texture={props.wallTexture}
         colliderOnly={props.hideWalls}
+        isWall
       />
       <Plane
         key="east"
@@ -71,6 +74,7 @@ export function Room(props: {
         position={[w - t, h, 0]}
         texture={props.wallTexture}
         colliderOnly={props.hideWalls}
+        isWall
       />
       <Plane
         key="west"
@@ -78,6 +82,7 @@ export function Room(props: {
         position={[-w + t, h, 0]}
         texture={props.wallTexture}
         colliderOnly={props.hideWalls}
+        isWall
       />
       {props.skybox && (
         <Suspense>
@@ -101,18 +106,21 @@ function Plane({
   texture,
   flipNormal,
   colliderOnly,
+  isWall,
 }: {
   meshArgs: [number, number, number]
   position: [number, number, number]
   texture?: CanvasTexture
   flipNormal?: boolean
   colliderOnly?: boolean
+  isWall?: boolean
 }) {
   return (
     <>
       <CuboidCollider
         args={meshArgs.map((n) => n / 2) as [number, number, number]}
         position={position}
+        onCollisionEnter={isWall ? () => gameStore.getState().nextLevel() : undefined}
       />
       {!colliderOnly && (
         <mesh
