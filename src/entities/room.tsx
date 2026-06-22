@@ -3,6 +3,7 @@ import { BoxGeometry, BufferAttribute, Texture, type Object3D } from 'three'
 import { CuboidCollider } from '@react-three/rapier'
 import { Skybox } from './skybox'
 import { gameStore } from '../gameStore'
+import { DEBUG } from '../constants'
 
 export function Room(props: {
   position: [number, number, number]
@@ -149,7 +150,7 @@ function Plane({
         args={meshArgs.map((n) => n / 2) as [number, number, number]}
         position={position}
         onCollisionEnter={
-          isWall ? () => gameStore.getState().nextLevel() : undefined
+          isWall && !DEBUG ? () => gameStore.getState().nextLevel() : undefined
         }
       />
       {!colliderOnly && (
