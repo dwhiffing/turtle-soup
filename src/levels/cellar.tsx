@@ -49,17 +49,17 @@ export function Cellar() {
       />
 
       {/* Warm dim cellar lighting */}
-      <ambientLight color="#644824" intensity={5} position={[0.53, 0, 0.33]} />
+      <ambientLight color="#644824" intensity={1} position={[0.53, 0, 0.33]} />
       <pointLight
         color="#c87b2a"
         distance={20}
-        intensity={2}
+        intensity={3.5}
         position={[-0.48, 1.2, -0.09]}
       />
       <pointLight
         color="#c87b2a"
         distance={20}
-        intensity={2}
+        intensity={3.5}
         position={[0.5, 1.2, -0.07]}
       />
 

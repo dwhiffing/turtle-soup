@@ -257,7 +257,7 @@ function BarrelHoop({
   return (
     <mesh position={position}>
       <cylinderGeometry args={[radius + 0.005, radius + 0.005, 0.024, 6, 10]} />
-      <meshStandardMaterial color="#797a9c" roughness={0.7} metalness={0.9} />
+      <meshStandardMaterial color="#6a6ab6" roughness={0.75} metalness={0.9} />
     </mesh>
   )
 }
