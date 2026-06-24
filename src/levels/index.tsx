@@ -6,6 +6,7 @@ import { CornMaze } from './corn'
 import { Elevator } from './elevator'
 import { Journey } from './journey'
 import { Swamp } from './swamp'
+import { Winter } from './winter'
 
 export const LEVELS = [
   Bathroom,
@@ -16,6 +17,7 @@ export const LEVELS = [
   Attic,
   Elevator,
   Journey,
+  Winter,
 ]
 
 export const Level = ({ level }: { level: number }) => {
