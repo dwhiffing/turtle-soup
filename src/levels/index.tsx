@@ -8,6 +8,7 @@ import { Journey } from './journey'
 import { Swamp } from './swamp'
 import { Winter } from './winter'
 import { Graveyard } from './graveyard'
+import { DockScene } from './dock'
 
 export const LEVELS = [
   Bathroom, // winter
@@ -20,6 +21,7 @@ export const LEVELS = [
   Journey, // summer
   Winter, // winter
   Graveyard, // fall
+  DockScene, // summer
   // Seanace: floating candles spring?
   // Grief (hello?) fall
 ]
