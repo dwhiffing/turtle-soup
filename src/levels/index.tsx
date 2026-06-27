@@ -7,17 +7,21 @@ import { Elevator } from './elevator'
 import { Journey } from './journey'
 import { Swamp } from './swamp'
 import { Winter } from './winter'
+import { Graveyard } from './graveyard'
 
 export const LEVELS = [
-  Bathroom,
-  Swamp,
-  CornMaze,
-  Bedroom,
-  Cellar,
-  Attic,
+  Bathroom, // winter
+  Swamp, // summer
+  CornMaze, // fall
+  Bedroom, // summer
+  Cellar, // winter
+  Attic, // spring
   Elevator,
-  Journey,
-  Winter,
+  Journey, // summer
+  Winter, // winter
+  Graveyard, // fall
+  // Seanace: floating candles spring?
+  // Grief (hello?) fall
 ]
 
 export const Level = ({ level }: { level: number }) => {
