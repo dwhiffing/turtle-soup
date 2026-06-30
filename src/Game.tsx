@@ -57,21 +57,38 @@ const Fade = ({
   onFinish: () => void
 }) => {
   const [firstRender, setFirstRender] = useState(true)
-  const dur = DEBUG || firstRender ? 500 : 2500
+  const [held, setHeld] = useState(false)
+  const dur = DEBUG || firstRender ? 500 : 1500
   useEffect(() => {
     if (!on) return
     setFirstRender(false)
+    setHeld(true)
     let timeout = window.setTimeout(() => {
       onPeak?.()
-      window.setTimeout(() => onFinish?.(), dur / 2)
+      // Wait for the new level to fully render before fading out
+      let framesWaited = 0
+      const waitFrames = () => {
+        requestAnimationFrame(() => {
+          framesWaited++
+          if (framesWaited < 10) {
+            waitFrames()
+          } else {
+            setHeld(false)
+            onFinish?.()
+          }
+        })
+      }
+      waitFrames()
     }, dur)
     return () => window.clearTimeout(timeout)
   }, [on])
 
+  const visible = on || held
+
   return (
     <div
-      className={`scene-fade ${on ? 'visible' : ''}`}
-      style={{ transitionDuration: `${dur}ms`, opacity: on ? 1 : 0 }}
+      className={`scene-fade ${visible ? 'visible' : ''}`}
+      style={{ transitionDuration: `${dur}ms`, opacity: visible ? 1 : 0 }}
     />
   )
 }

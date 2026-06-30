@@ -11,6 +11,7 @@ export function Room(props: {
   hideCeiling?: boolean
   floorTexture?: Texture
   wallTexture?: Texture
+  wallNormalMap?: Texture
   skybox?: string
   skyboxDarken?: boolean | number
   skyboxTint?: string
@@ -70,6 +71,7 @@ export function Room(props: {
         meshArgs={[rw, rh, t * 2]}
         position={[0, h, d - t]}
         texture={props.wallTexture}
+        normalMap={props.wallNormalMap}
         roughness={props.wallRoughness}
         metalness={props.wallMetalness}
         materialProps={props.wallMaterialProps}
@@ -81,6 +83,7 @@ export function Room(props: {
         meshArgs={[rw, rh, t * 2]}
         position={[0, h, -d + t]}
         texture={props.wallTexture}
+        normalMap={props.wallNormalMap}
         roughness={props.wallRoughness}
         metalness={props.wallMetalness}
         materialProps={props.wallMaterialProps}
@@ -92,6 +95,7 @@ export function Room(props: {
         meshArgs={[t * 2, rh, rd]}
         position={[w - t, h, 0]}
         texture={props.wallTexture}
+        normalMap={props.wallNormalMap}
         roughness={props.wallRoughness}
         metalness={props.wallMetalness}
         materialProps={props.wallMaterialProps}
@@ -103,6 +107,7 @@ export function Room(props: {
         meshArgs={[t * 2, rh, rd]}
         position={[-w + t, h, 0]}
         texture={props.wallTexture}
+        normalMap={props.wallNormalMap}
         roughness={props.wallRoughness}
         metalness={props.wallMetalness}
         materialProps={props.wallMaterialProps}
@@ -129,6 +134,7 @@ function Plane({
   meshArgs,
   position,
   texture,
+  normalMap,
   flipNormal,
   colliderOnly,
   isWall,
@@ -139,6 +145,7 @@ function Plane({
   meshArgs: [number, number, number]
   position: [number, number, number]
   texture?: Texture
+  normalMap?: Texture
   flipNormal?: boolean
   colliderOnly?: boolean
   isWall?: boolean
@@ -152,7 +159,12 @@ function Plane({
         args={meshArgs.map((n) => n / 2) as [number, number, number]}
         position={position}
         onCollisionEnter={
-          isWall && !DEBUG ? () => gameStore.getState().nextLevel() : undefined
+          isWall && !DEBUG
+            ? () => {
+                if (gameStore.getState().level !== 1)
+                  gameStore.getState().goToLevel(1)
+              }
+            : undefined
         }
       />
       {!colliderOnly && (
@@ -165,6 +177,7 @@ function Plane({
           {texture ? (
             <meshStandardMaterial
               map={texture}
+              normalMap={normalMap}
               roughness={roughness ?? 0.4}
               metalness={metalness ?? 0.05}
               {...(materialProps as any)}

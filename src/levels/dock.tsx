@@ -4,6 +4,7 @@ import { MeshReflectorMaterial, useGLTF, useTexture } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { Group, RepeatWrapping } from 'three'
 import { Room } from '../entities/room'
+import { gameStore } from '../gameStore'
 import { SpawnPoint } from '../entities/spawnPoint'
 import { woodFootstep, FootstepSound } from '../system/footsteps'
 import { LocomotionConfig } from '../system/locomotion'
@@ -26,7 +27,7 @@ export function DockScene() {
       />
 
       <SpawnPoint
-        position={[0.67, 0.18, -0.13]}
+        position={[-0.48, 0.18, -0.28]}
         rotation={[0, Math.PI / 3, 0]}
       />
 
@@ -124,18 +125,22 @@ function Dock({
         <CuboidCollider
           args={[dockW / 2, 1, 0.05]}
           position={[0, 1, -dockD / 2]}
+          onCollisionEnter={() => gameStore.getState().goToLevel(1)}
         />
         <CuboidCollider
           args={[dockW / 2, 1, 0.05]}
           position={[0, 1, dockD / 2]}
+          onCollisionEnter={() => gameStore.getState().goToLevel(1)}
         />
         <CuboidCollider
           args={[0.05, 1, dockD / 2]}
           position={[-dockW / 2, 1, 0]}
+          onCollisionEnter={() => gameStore.getState().goToLevel(1)}
         />
         <CuboidCollider
           args={[0.05, 1, dockD / 2]}
           position={[dockW / 2, 1, 0]}
+          onCollisionEnter={() => gameStore.getState().goToLevel(1)}
         />
 
         {/* Support beams underneath — cross members */}

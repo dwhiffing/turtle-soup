@@ -47,7 +47,7 @@ export function Winter() {
         position={[0.06, 1.5, 1.25]}
       />
 
-      <SnowBank position={[0, 0, 0.8]} width={4.5} depth={2.8} />
+      <FrozenCircle position={[0, 0, 0.8]} width={4.5} depth={2.8} />
 
       <Snowfall />
 
@@ -101,7 +101,7 @@ function FrozenLake() {
 }
 
 // Frozen lake clearing surrounded by a raised snow border
-function SnowBank({
+function FrozenCircle({
   position = [0, 0, 0] as [number, number, number],
   width = 4.5,
   depth = 2.8,

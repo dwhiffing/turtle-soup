@@ -24,7 +24,7 @@ export function Journey() {
       customFloor={<RoadFloor />}>
       <FootstepSound sound={dirtFootstep} />
       <LocomotionConfig
-        speed={0.55}
+        speed={0.9}
         bobAmplitude={0.012}
         bobFrequency={1.5}
         cameraHeight={0.16}
@@ -395,7 +395,10 @@ function DustMotes() {
   })
 
   return (
-    <instancedMesh ref={mesh} args={[undefined, undefined, MOTE_COUNT]} frustumCulled={false}>
+    <instancedMesh
+      ref={mesh}
+      args={[undefined, undefined, MOTE_COUNT]}
+      frustumCulled={false}>
       <sphereGeometry args={[1, 4, 4]} />
       <meshStandardMaterial
         ref={mat}

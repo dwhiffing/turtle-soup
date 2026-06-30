@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { gameStore } from '../gameStore'
+import { DEBUG } from '../constants'
 
 export function SpawnPoint({
   position = [0, 0.1, 0],
@@ -17,7 +18,7 @@ export function SpawnPoint({
   return (
     <group position={position}>
       {/* Arrow head */}
-      <mesh position={[0, 0, 0]}>
+      <mesh visible={DEBUG} position={[0, 0, 0]}>
         <coneGeometry args={[0.05, 0.1, 6]} />
         <meshStandardMaterial color="#00cc44" />
       </mesh>
