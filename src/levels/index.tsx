@@ -9,6 +9,7 @@ import { Swamp } from './swamp'
 import { Winter } from './winter'
 import { Graveyard } from './graveyard'
 import { DockScene } from './dock'
+import { Library } from './library'
 
 export const LEVELS = [
   Bathroom, // winter
@@ -22,7 +23,7 @@ export const LEVELS = [
   Winter, // winter
   Graveyard, // fall
   DockScene, // summer
-  // Seanace: floating candles spring?
+  Library, // warm rain/thunderstorm fall
   // Grief (hello?) fall
 ]
 

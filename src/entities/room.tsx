@@ -18,6 +18,7 @@ export function Room(props: {
   skyboxYOffset?: number
   hideWalls?: boolean
   hideSouthWall?: boolean
+  hideEastWall?: boolean
   customFloor?: React.ReactNode
   roomSize?: number
   roomHeight?: number
@@ -94,7 +95,7 @@ export function Room(props: {
         roughness={props.wallRoughness}
         metalness={props.wallMetalness}
         materialProps={props.wallMaterialProps}
-        colliderOnly={props.hideWalls}
+        colliderOnly={props.hideWalls || props.hideEastWall}
         isWall
       />
       <Plane
