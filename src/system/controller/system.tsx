@@ -86,7 +86,7 @@ export const controllerInputSystem = (world: World, _delta: number) => {
 
   if (gameStore.getState().allowMovement) {
     if (justPressed.has(' ')) {
-      gameStore.getState().nextLevel()
+      gameStore.getState().goToLevel(1)
     }
     moveEntities(world)
   }

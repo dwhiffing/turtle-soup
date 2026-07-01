@@ -44,10 +44,11 @@ export function Cellar() {
       <FootstepSound sound={tileFootstep} />
       <SpawnPoint position={[-0.66, 0.1, 0.9]} rotation={[0, Math.PI, 0]} />
       <LocomotionConfig
-        speed={0.75}
-        bobAmplitude={0.0175}
-        bobFrequency={1.4}
-        cameraHeight={0.18}
+        speed={0.5}
+        bobAmplitude={0.012}
+        bobFrequency={1}
+        cameraHeight={0.3}
+        stepOffset={200}
       />
       {/* Warm dim cellar lighting */}
       <ambientLight color="#644824" intensity={1} position={[0.53, 0, 0.33]} />

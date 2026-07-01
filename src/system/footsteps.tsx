@@ -26,7 +26,7 @@ export function makeClipFootstep(
       const src = actx.createBufferSource()
       src.buffer = buf
       const g = actx.createGain()
-      g.gain.value = gain
+      g.gain.value = gain * 0.75
       src.connect(g).connect(actx.destination)
       src.start(0, start, end - start)
     }
@@ -141,19 +141,27 @@ export const swampFootstep = makeClipFootstep(
   0.2,
 )
 
-export const carpetFootstep = makeClipFootstep('/steps/walk-carpet.mp3', [
-  [0.65, 1.1],
-  [1.3, 1.85],
-  [2.0, 2.4],
-  [2.65, 3.0],
-  [3.25, 3.8],
-])
+export const carpetFootstep = makeClipFootstep(
+  '/steps/walk-carpet.mp3',
+  [
+    [0.65, 1.1],
+    [1.3, 1.85],
+    [2.0, 2.4],
+    [2.65, 3.0],
+    [3.25, 3.8],
+  ],
+  0.4,
+)
 
-export const tileFootstep = makeClipFootstep('/steps/walk-tile.mp3', [
-  [0.1, 0.5],
-  [0.6, 1.2],
-  [1.3, 2.2],
-  [2.3, 2.8],
-  [2.9, 3.6],
-  // [3.7, 4.2],
-])
+export const tileFootstep = makeClipFootstep(
+  '/steps/walk-tile.mp3',
+  [
+    [0.1, 0.5],
+    [0.6, 1.2],
+    [1.3, 2.2],
+    [2.3, 2.8],
+    [2.9, 3.6],
+    // [3.7, 4.2],
+  ],
+  0.4,
+)

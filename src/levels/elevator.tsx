@@ -45,6 +45,7 @@ export function Elevator() {
       elevatorAudio.current.currentTime = 0
     } else {
       elevatorAudio.current = new Audio('/ambience/elevator.mp3')
+      elevatorAudio.current.volume = 0.85
     }
     elevatorAudio.current.play().catch(() => {})
   }, [])

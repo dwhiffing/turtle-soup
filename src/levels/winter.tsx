@@ -21,7 +21,7 @@ export function Winter() {
       customFloor={<FrozenLake />}>
       <FootstepSound sound={dirtFootstep} />
       <LocomotionConfig
-        speed={0.3}
+        speed={0.35}
         bobAmplitude={0.01}
         bobFrequency={0.7}
         cameraHeight={0}
@@ -310,12 +310,12 @@ function Igloo(props: { position?: [number, number, number] }) {
             <CuboidCollider
               key="entrance-left"
               args={[0.02, 0.1, wallLength / 2]}
-              position={[v0x, 0, v0z + wallLength / 2]}
+              position={[v0x - 0.05, 0, v0z + wallLength / 2]}
             />,
             <CuboidCollider
               key="entrance-right"
               args={[0.02, 0.1, wallLength / 2]}
-              position={[v1x, 0, v1z + wallLength / 2]}
+              position={[v1x + 0.05, 0, v1z + wallLength / 2]}
             />,
           ]
         })()}
