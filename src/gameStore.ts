@@ -37,12 +37,13 @@ export const gameStore = createStore<GameState>((set, get) => ({
   },
   setLevel: () => set(() => ({ level: get().pendingLevel, pendingLevel: -1 })),
   goToLevel: (level: number) => {
-    if (get().pendingLevel !== -1) return
+    // if (get().pendingLevel !== -1) return
     set(() => ({ pendingLevel: level, allowMovement: false }))
   },
   setElevatorFloor: (floor: number) => set(() => ({ elevatorFloor: floor })),
   setAllowMovement: (allow: boolean) => set(() => ({ allowMovement: allow })),
-  setSpawnPosition: (pos: [number, number, number]) => set(() => ({ spawnPosition: pos })),
+  setSpawnPosition: (pos: [number, number, number]) =>
+    set(() => ({ spawnPosition: pos })),
   setSpawnRotationY: (rotY: number) => set(() => ({ spawnRotationY: rotY })),
   resetGame: () => set(() => initialState),
 }))

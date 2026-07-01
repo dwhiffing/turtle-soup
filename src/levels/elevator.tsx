@@ -595,8 +595,12 @@ function ControlPanel({
       mat.color.set(lit ? '#aa8820' : '#666666')
       mat.emissive.set(lit ? '#886610' : '#000000')
       mat.emissiveIntensity = lit ? (isActive ? 3 : 0.4) : 0
+      // Push button in when active
+      const pressedZ = isPending || isSelected ? -0.008 : 0
+      mesh.position.z = pressedZ
       const textMesh = textRefs.current[i]
       if (textMesh) {
+        textMesh.position.z = 0.016 + pressedZ
         const textMat =
           textMesh.material as import('three').MeshStandardMaterial
         textMat.color.set(lit ? '#1a0e04' : '#c8b070')
@@ -609,6 +613,8 @@ function ControlPanel({
       if (lockedRef.current) return
       if (hoveredIndex.current !== null) {
         const floor = buttonCount - hoveredIndex.current
+        const selectedFloor = selectedFloorRef?.current
+        if (selectedFloor === floor) return
         new Audio('/ambience/elevator-button.mp3').play().catch(() => {})
         onSelectFloor?.(floor)
       }
@@ -645,7 +651,7 @@ function ControlPanel({
               ref={(el: Mesh | null) => {
                 textRefs.current[i] = el
               }}
-              position={[0, 0, 0.02]}
+              position={[0, 0, 0.016]}
               fontSize={0.02}
               color="#c8b070"
               anchorX="center"
@@ -658,7 +664,7 @@ function ControlPanel({
               ref={(el) => {
                 buttonRefs.current[i] = el
               }}>
-              <cylinderGeometry args={[0.018, 0.018, 0.03, 10]} />
+              <boxGeometry args={[0.03, 0.03, 0.03]} />
               <meshStandardMaterial roughness={0.5} metalness={0.5} />
             </mesh>
           </group>
@@ -743,7 +749,7 @@ function FloorPreview({
   })
 
   return (
-    <mesh position={[0, 0.6, -1.6]}>
+    <mesh position={[0, 0.4, -1.6]}>
       <planeGeometry args={[2.7, 2.2]} />
       <meshStandardMaterial
         ref={matRef}
