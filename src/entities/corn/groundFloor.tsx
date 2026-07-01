@@ -1,11 +1,12 @@
 import { CuboidCollider } from '@react-three/rapier'
 import { useTexture } from '@react-three/drei'
 import { RepeatWrapping } from 'three'
+import { asset } from '../../constants'
 
 const SIZE = 40
 
 export function GroundFloor() {
-  const texture = useTexture('/ground-texture.webp')
+  const texture = useTexture(asset('/ground-texture.webp'))
   texture.wrapS = RepeatWrapping
   texture.wrapT = RepeatWrapping
   texture.repeat.set(100, 100)

@@ -8,11 +8,12 @@ import { SpawnPoint } from '../entities/spawnPoint'
 import { dirtFootstep, FootstepSound } from '../system/footsteps'
 import { LocomotionConfig } from '../system/locomotion'
 import { useGLTF } from '@react-three/drei'
+import { asset } from '../constants'
 export function Winter() {
   const [spotTarget, setSpotTarget] = useState<Object3D | undefined>(undefined)
   return (
     <Room
-      skybox="/winter-skybox-dark.webp"
+      skybox={asset('/winter-skybox-dark.webp')}
       skyboxTint="#0d2349"
       skyboxTintAmount={0.5}
       skyboxYOffset={50}
@@ -270,7 +271,7 @@ function Snowfall() {
 }
 
 function Igloo(props: { position?: [number, number, number] }) {
-  const { nodes, materials } = useGLTF('/igloo.glb')
+  const { nodes, materials } = useGLTF(asset('/igloo.glb'))
   const _nodes = nodes as any
   return (
     <RigidBody type="fixed" colliders={false}>
@@ -310,12 +311,12 @@ function Igloo(props: { position?: [number, number, number] }) {
             <CuboidCollider
               key="entrance-left"
               args={[0.02, 0.1, wallLength / 2]}
-              position={[v0x - 0.05, 0, v0z + wallLength / 2]}
+              position={[v0x - 0.075, 0, v0z + wallLength / 2]}
             />,
             <CuboidCollider
               key="entrance-right"
               args={[0.02, 0.1, wallLength / 2]}
-              position={[v1x + 0.05, 0, v1z + wallLength / 2]}
+              position={[v1x + 0.125, 0, v1z + wallLength / 2]}
             />,
           ]
         })()}

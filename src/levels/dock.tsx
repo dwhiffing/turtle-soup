@@ -8,12 +8,13 @@ import { gameStore } from '../gameStore'
 import { SpawnPoint } from '../entities/spawnPoint'
 import { woodFootstep, FootstepSound } from '../system/footsteps'
 import { LocomotionConfig } from '../system/locomotion'
+import { asset } from '../constants'
 import { useWoodTexture } from '../entities/cellar/woodTexture'
 
 export function DockScene() {
   return (
     <Room
-      skybox="/island-skybox.webp"
+      skybox={asset('/island-skybox.webp')}
       skyboxYOffset={1}
       hideWalls
       position={[0, 0, 0]}
@@ -64,7 +65,7 @@ export function DockScene() {
 
 // Still foggy water
 function Lake() {
-  const normalMap = useTexture('/waternormals.webp')
+  const normalMap = useTexture(asset('/waternormals.webp'))
   normalMap.wrapS = normalMap.wrapT = RepeatWrapping
   normalMap.repeat.set(20, 20)
 
@@ -219,7 +220,7 @@ function Rowboat({
   rotation?: [number, number, number]
   scale?: [number, number, number]
 }) {
-  const { nodes, materials } = useGLTF('/boat.glb')
+  const { nodes, materials } = useGLTF(asset('/boat.glb'))
   const _nodes = nodes as any
   return (
     <group position={position} rotation={rotation} scale={scale} dispose={null}>

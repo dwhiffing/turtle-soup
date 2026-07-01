@@ -9,12 +9,13 @@ import { StickBundles } from '../entities/swamp/sticks'
 import { Trees } from '../entities/swamp/tree'
 import { FootstepSound, swampFootstep } from '../system/footsteps'
 import { LocomotionConfig } from '../system/locomotion'
+import { asset } from '../constants'
 
 export function Swamp() {
   return (
     <Room
       position={[0, 0, 0]}
-      skybox="/swamp-skybox.webp"
+      skybox={asset('/swamp-skybox.webp')}
       skyboxDarken
       hideWalls
       customFloor={<WaterFloor />}>

@@ -8,6 +8,7 @@ import { Room } from '../entities/room'
 import { SpawnPoint } from '../entities/spawnPoint'
 import { dirtFootstep, FootstepSound } from '../system/footsteps'
 import { LocomotionConfig } from '../system/locomotion'
+import { asset } from '../constants'
 import { useGLTF } from '@react-three/drei'
 
 export function Journey() {
@@ -15,7 +16,7 @@ export function Journey() {
 
   return (
     <Room
-      skybox="/swamp-skybox.webp"
+      skybox={asset('/swamp-skybox.webp')}
       skyboxDarken={0.85}
       skyboxTint="#0a0d14"
       skyboxTintAmount={0.7}
@@ -516,7 +517,7 @@ function Car(props: {
   position?: [number, number, number]
   rotation?: [number, number, number]
 }) {
-  const { nodes, materials } = useGLTF('/car.glb')
+  const { nodes, materials } = useGLTF(asset('/car.glb'))
   const n = nodes as any
   return (
     <group {...props} scale={[0.25, 0.25, 0.25]} dispose={null}>

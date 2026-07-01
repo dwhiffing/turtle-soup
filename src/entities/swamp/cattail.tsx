@@ -1,4 +1,5 @@
 import { Billboard, useTexture } from '@react-three/drei'
+import { asset } from '../../constants'
 
 export function Cattail({
   position = [0, 0, 0] as [number, number, number],
@@ -9,7 +10,7 @@ export function Cattail({
   scale?: number
   flipX?: boolean
 }) {
-  const texture = useTexture('/cattails.webp')
+  const texture = useTexture(asset('/cattails.webp'))
 
   return (
     <Billboard

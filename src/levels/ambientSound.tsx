@@ -1,17 +1,19 @@
+import { asset } from '../constants'
+
 // Maps floor number (1-indexed, matching elevator buttons) to ambient sound file
 const AMBIENT_SOUNDS: Record<number, string> = {
-  1: '/ambience/bathroom.mp3',
-  2: '/ambience/swamp.mp3',
-  3: '/ambience/corn.mp3',
-  4: '/ambience/bedroom.mp3',
-  5: '/ambience/cellar.mp3',
-  6: '/ambience/attic.mp3',
-  7: '/ambience/journey.mp3',
-  8: '/ambience/winter.mp3',
-  9: '/ambience/graveyard.mp3',
-  10: '/ambience/dock.mp3',
-  11: '/ambience/library.mp3',
-  12: '/ambience/greenhouse.mp3',
+  1: asset('/ambience/bathroom.mp3'),
+  2: asset('/ambience/swamp.mp3'),
+  3: asset('/ambience/corn.mp3'),
+  4: asset('/ambience/bedroom.mp3'),
+  5: asset('/ambience/cellar.mp3'),
+  6: asset('/ambience/attic.mp3'),
+  7: asset('/ambience/journey.mp3'),
+  8: asset('/ambience/winter.mp3'),
+  9: asset('/ambience/graveyard.mp3'),
+  10: asset('/ambience/dock.mp3'),
+  11: asset('/ambience/library.mp3'),
+  12: asset('/ambience/greenhouse.mp3'),
 }
 
 const FADE_DURATION = 2000 // ms

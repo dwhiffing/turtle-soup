@@ -1,5 +1,6 @@
 import { RigidBody, CuboidCollider } from '@react-three/rapier'
 import { useTexture } from '@react-three/drei'
+import { asset } from '../../constants'
 
 const W = 0.45
 const H = 1.4
@@ -15,7 +16,7 @@ function CornStalk({
   scale?: number
   brightness?: number
 }) {
-  const texture = useTexture('/corn.webp')
+  const texture = useTexture(asset('/corn.webp'))
   const v = Math.round(brightness * 255)
   const color = `rgb(${v},${v},${v})`
 

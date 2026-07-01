@@ -4,6 +4,7 @@ import { useTexture } from '@react-three/drei'
 import { Room } from '../entities/room'
 import { SpawnPoint } from '../entities/spawnPoint'
 import { LocomotionConfig } from '../system/locomotion'
+import { asset } from '../constants'
 import { BarrelRack } from '../entities/cellar/BarrelRack'
 import { WineRack } from '../entities/cellar/WineRack'
 import { Support } from '../entities/cellar/Support'
@@ -11,16 +12,16 @@ import { FootstepSound, tileFootstep } from '../system/footsteps'
 
 export function Cellar() {
   const brick = useTexture({
-    map: '/brick.webp',
-    normalMap: '/brick-normal.webp',
+    map: asset('/brick.webp'),
+    normalMap: asset('/brick-normal.webp'),
   })
   Object.values(brick).forEach((tex: any) => {
     tex.wrapS = tex.wrapT = RepeatWrapping
     tex.repeat.set(1, 1.18)
   })
   const ground = useTexture({
-    map: '/stone.webp',
-    normalMap: '/stone-normal.webp',
+    map: asset('/stone.webp'),
+    normalMap: asset('/stone-normal.webp'),
   })
   Object.values(ground).forEach((tex: any) => {
     tex.wrapS = tex.wrapT = RepeatWrapping

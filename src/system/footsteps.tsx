@@ -1,4 +1,5 @@
 import { createContext, use, useEffect, useRef, type ReactNode } from 'react'
+import { asset } from '../constants'
 
 export type FootstepSoundFn = (actx: AudioContext, variant: number) => void
 
@@ -104,7 +105,7 @@ export function FootstepSound({
 }
 
 export const dirtFootstep = makeClipFootstep(
-  '/steps/walk-dirt.mp3',
+  asset('/steps/walk-dirt.mp3'),
   [
     [0.1, 0.8],
     [0.95, 1.5],
@@ -118,19 +119,23 @@ export const dirtFootstep = makeClipFootstep(
   0.4,
 )
 
-export const woodFootstep = makeClipFootstep('/steps/walk-wood.mp3', [
-  [0.1, 0.7],
-  [0.8, 1.4],
-  [1.5, 2.1],
-  [2.2, 2.8],
-  [2.9, 3.5],
-  [3.5, 4.3],
-  [4.35, 4.95],
-  [5.0, 5.75],
-])
+export const woodFootstep = makeClipFootstep(
+  asset('/steps/walk-wood.mp3'),
+  [
+    [0.1, 0.7],
+    [0.8, 1.4],
+    [1.5, 2.1],
+    [2.2, 2.8],
+    [2.9, 3.5],
+    [3.5, 4.3],
+    [4.35, 4.95],
+    [5.0, 5.75],
+  ],
+  0.3,
+)
 
 export const swampFootstep = makeClipFootstep(
-  '/steps/walk-swamp.mp3',
+  asset('/steps/walk-swamp.mp3'),
   [
     [0.1, 0.9],
     [1.1, 2.05],
@@ -142,7 +147,7 @@ export const swampFootstep = makeClipFootstep(
 )
 
 export const carpetFootstep = makeClipFootstep(
-  '/steps/walk-carpet.mp3',
+  asset('/steps/walk-carpet.mp3'),
   [
     [0.65, 1.1],
     [1.3, 1.85],
@@ -154,7 +159,7 @@ export const carpetFootstep = makeClipFootstep(
 )
 
 export const tileFootstep = makeClipFootstep(
-  '/steps/walk-tile.mp3',
+  asset('/steps/walk-tile.mp3'),
   [
     [0.1, 0.5],
     [0.6, 1.2],

@@ -6,11 +6,12 @@ import GroundFloor from '../entities/corn/groundFloor'
 import Scarecrow from '../entities/corn/scarecrow'
 import { dirtFootstep, FootstepSound } from '../system/footsteps'
 import { LocomotionConfig } from '../system/locomotion'
+import { asset } from '../constants'
 
 export function CornMaze() {
   return (
     <Room
-      skybox="/corn-skybox.webp"
+      skybox={asset('/corn-skybox.webp')}
       skyboxDarken={0.6}
       skyboxTint="#ff7020"
       skyboxTintAmount={0.6}

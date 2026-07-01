@@ -1,12 +1,13 @@
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import { useGLTF } from '@react-three/drei'
+import { asset } from '../../constants'
 
 export function Bathtub(props: {
   position?: [number, number, number]
   rotation?: [number, number, number]
   scale?: [number, number, number]
 }) {
-  const { nodes: _nodes, materials } = useGLTF('/tub.glb')
+  const { nodes: _nodes, materials } = useGLTF(asset('/tub.glb'))
   const nodes = _nodes as any
 
   return (

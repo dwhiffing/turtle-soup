@@ -1,4 +1,5 @@
 import { Billboard, useTexture } from '@react-three/drei'
+import { asset } from '../../constants'
 
 export function Bush({
   position = [0, 0, 0] as [number, number, number],
@@ -7,7 +8,7 @@ export function Bush({
   position?: [number, number, number]
   scale?: number
 }) {
-  const texture = useTexture('/bush-low.webp')
+  const texture = useTexture(asset('/bush-low.webp'))
 
   return (
     <Billboard

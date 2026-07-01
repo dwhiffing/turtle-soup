@@ -1,6 +1,7 @@
 import { useTexture } from '@react-three/drei'
 import { useMemo } from 'react'
 import { RepeatWrapping } from 'three'
+import { asset } from '../../constants'
 
 export function useWoodTexture(
   repeatX: number,
@@ -10,8 +11,8 @@ export function useWoodTexture(
   offsetY = 0,
 ) {
   const tex = useTexture({
-    map: '/wood2.webp',
-    normalMap: '/wood2-normal.webp',
+    map: asset('/wood2.webp'),
+    normalMap: asset('/wood2-normal.webp'),
   })
   return useMemo(() => {
     const map = tex.map.clone()
@@ -40,8 +41,8 @@ export function useWoodTexture2(
   offsetY = 0,
 ) {
   const tex = useTexture({
-    map: '/wood3.webp',
-    normalMap: '/wood3-normal.webp',
+    map: asset('/wood3.webp'),
+    normalMap: asset('/wood3-normal.webp'),
   })
   return useMemo(() => {
     const map = tex.map.clone()

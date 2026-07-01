@@ -10,13 +10,14 @@ import { Room } from '../entities/room'
 import { SpawnPoint } from '../entities/spawnPoint'
 import { carpetFootstep, FootstepSound } from '../system/footsteps'
 import { LocomotionConfig } from '../system/locomotion'
+import { asset } from '../constants'
 import NightSkybox from '../entities/bedroom/nightSkybox'
 import FoldingChair from '../entities/bathroom/foldingChair'
 
 // ── Main level ───────────────────────────────────────────────────────────────
 export function Library() {
   const wood = useTexture({
-    map: '/brick.webp',
+    map: asset('/brick.webp'),
   })
   Object.values(wood).forEach((tex: any) => {
     tex.wrapS = tex.wrapT = RepeatWrapping
@@ -327,7 +328,7 @@ function Armchair(props: {
   position?: [number, number, number]
   rotation?: [number, number, number]
 }) {
-  const { nodes, materials } = useGLTF('/chair.glb')
+  const { nodes, materials } = useGLTF(asset('/chair.glb'))
   const _nodes = nodes as any
   return (
     <RigidBody type="fixed" colliders={false}>

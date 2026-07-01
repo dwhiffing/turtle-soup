@@ -7,11 +7,12 @@ import { Room } from '../entities/room'
 import { SpawnPoint } from '../entities/spawnPoint'
 import { dirtFootstep, FootstepSound } from '../system/footsteps'
 import { LocomotionConfig } from '../system/locomotion'
+import { asset } from '../constants'
 
 export function Graveyard() {
   return (
     <Room
-      skybox="/swamp-skybox.webp"
+      skybox={asset('/swamp-skybox.webp')}
       skyboxDarken={0.9}
       skyboxTint="#060810"
       skyboxTintAmount={0.75}
@@ -120,7 +121,7 @@ export function Graveyard() {
 }
 
 function GraveyardFloor() {
-  const texture = useTexture('/ground-texture.webp')
+  const texture = useTexture(asset('/ground-texture.webp'))
   texture.wrapS = RepeatWrapping
   texture.wrapT = RepeatWrapping
   texture.repeat.set(20, 20)

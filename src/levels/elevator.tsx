@@ -12,6 +12,7 @@ import {
 } from 'three'
 import { CuboidCollider } from '@react-three/rapier'
 import { Text, useTexture } from '@react-three/drei'
+import { asset } from '../constants'
 import { Room } from '../entities/room'
 import { LEVELS, PREVIEW_IMAGES } from './index'
 import { SpawnPoint } from '../entities/spawnPoint'
@@ -44,7 +45,7 @@ export function Elevator() {
     if (elevatorAudio.current) {
       elevatorAudio.current.currentTime = 0
     } else {
-      elevatorAudio.current = new Audio('/ambience/elevator.mp3')
+      elevatorAudio.current = new Audio(asset('/ambience/elevator.mp3'))
       elevatorAudio.current.volume = 0.85
     }
     elevatorAudio.current.play().catch(() => {})
@@ -619,7 +620,7 @@ function ControlPanel({
         const floor = buttonCount - hoveredIndex.current
         const selectedFloor = selectedFloorRef?.current
         if (selectedFloor === floor) return
-        new Audio('/ambience/elevator-button.mp3').play().catch(() => {})
+        new Audio(asset('/ambience/elevator-button.mp3')).play().catch(() => {})
         onSelectFloor?.(floor)
       }
     }
@@ -736,7 +737,7 @@ function FloorPreview({
   doorOpen: React.RefObject<boolean>
   stateRef: React.RefObject<ElevatorState>
 }) {
-  const textures = useTexture(PREVIEW_IMAGES.map((img) => `/previews/${img}`))
+  const textures = useTexture(PREVIEW_IMAGES.map((img) => asset(`/previews/${img}`)))
   const matRef = useRef<import('three').MeshStandardMaterial>(null)
 
   useFrame(() => {
