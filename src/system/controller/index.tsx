@@ -1,8 +1,12 @@
 import { useWorld } from 'koota/react'
 import { useEffect, useRef, useState } from 'react'
-import { type Object3D, PerspectiveCamera as PerspectiveCameraImpl } from 'three'
+import {
+  type Object3D,
+  PerspectiveCamera as PerspectiveCameraImpl,
+} from 'three'
 import { Controllable, Mesh, PhysicsBody } from '../traits'
 import { PerspectiveCamera, PointerLockControls } from '@react-three/drei'
+import { useThree } from '@react-three/fiber'
 import { RigidBody, CylinderCollider } from '@react-three/rapier'
 import { useStore } from 'zustand'
 import { gameStore } from '../../gameStore'
@@ -12,7 +16,9 @@ export function Controller({ level }: { level: number }) {
   const bodyRef = useRef<any>(null)
   const perspCamRef = useRef<any>(null)
   const ref = useRef<Object3D>(null)
-  const [stableCamera, setStableCamera] = useState<PerspectiveCameraImpl | null>(null)
+  const domElement = useThree((s) => s.gl.domElement)
+  const [stableCamera, setStableCamera] =
+    useState<PerspectiveCameraImpl | null>(null)
   const spawnPosition = useStore(gameStore, (s) => s.spawnPosition)
   const spawnRotationY = useStore(gameStore, (s) => s.spawnRotationY)
   const [x, y, z] = spawnPosition
@@ -40,7 +46,9 @@ export function Controller({ level }: { level: number }) {
 
   return (
     <group ref={ref}>
-      {stableCamera && <PointerLockControls camera={stableCamera} />}
+      {stableCamera && (
+        <PointerLockControls camera={stableCamera} domElement={domElement} />
+      )}
       <RigidBody
         colliders={false}
         lockRotations
