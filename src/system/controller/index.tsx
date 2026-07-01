@@ -56,11 +56,17 @@ export function Controller({ level }: { level: number }) {
           zoom={1.6}
           rotation={[0, -Math.PI, 0]}
         />
-        <PointerLockControls ref={(controls: any) => {
-          if (controls && !controls.isLocked) {
-            controls.lock()
-          }
-        }} enabled camera={perspCamRef.current} />
+        <PointerLockControls
+          ref={(controls: any) => {
+            if (controls && !controls.isLocked) {
+              try {
+                controls.lock()
+              } catch {}
+            }
+          }}
+          enabled
+          camera={perspCamRef.current}
+        />
       </RigidBody>
     </group>
   )

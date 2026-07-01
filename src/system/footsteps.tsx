@@ -97,7 +97,7 @@ export function FootstepSound({
 }
 
 export const dirtFootstep = makeClipFootstep(
-  '/walk-dirt.mp3',
+  '/steps/walk-dirt.mp3',
   [
     [0.1, 0.8],
     [0.95, 1.5],
@@ -111,7 +111,7 @@ export const dirtFootstep = makeClipFootstep(
   0.4,
 )
 
-export const woodFootstep = makeClipFootstep('/walk-wood.mp3', [
+export const woodFootstep = makeClipFootstep('/steps/walk-wood.mp3', [
   [0.1, 0.2],
   [0.9, 1.1],
   [1.9, 2.1],
@@ -120,7 +120,7 @@ export const woodFootstep = makeClipFootstep('/walk-wood.mp3', [
 ])
 
 export const swampFootstep = makeClipFootstep(
-  '/walk-swamp.mp3',
+  '/steps/walk-swamp.mp3',
   [
     [0.1, 0.9],
     [1.1, 2.05],
@@ -131,7 +131,7 @@ export const swampFootstep = makeClipFootstep(
   0.2,
 )
 
-export const carpetFootstep = makeClipFootstep('/walk-carpet.mp3', [
+export const carpetFootstep = makeClipFootstep('/steps/walk-carpet.mp3', [
   [0.65, 1.1],
   [1.3, 1.85],
   [2.0, 2.4],

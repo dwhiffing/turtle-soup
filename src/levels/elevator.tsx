@@ -17,6 +17,7 @@ import { LEVELS, PREVIEW_IMAGES } from './index'
 import { SpawnPoint } from '../entities/spawnPoint'
 import { LocomotionConfig } from '../system/locomotion'
 import { gameStore } from '../gameStore'
+import { startAmbientForFloor, stopAmbientSound } from './ambientSound'
 import { useWoodTexture, useWoodTexture2 } from '../entities/cellar/woodTexture'
 import Light from '../entities/light'
 
@@ -26,16 +27,41 @@ export function Elevator() {
   const floorTexture = useOrientalRugTexture()
   const woodTex = useWoodTexture2(0.8, 0.8)
 
-  const savedFloor = gameStore.getState().elevatorFloor
-  const stateRef = useRef<ElevatorState>(savedFloor != null ? 'arrived' : 'idle')
+  const savedFloor = gameStore.getState().elevatorFloor ?? 1
+  const stateRef = useRef<ElevatorState>('arrived')
   const selectedFloor = useRef<number | null>(savedFloor)
   const pendingFloor = useRef<number | null>(null)
   const timerRef = useRef(0)
-  const doorOpen = useRef(savedFloor != null)
-  const [doorOpenState, setDoorOpenState] = React.useState(savedFloor != null)
-  const previewIndex = useRef<number>(savedFloor != null ? savedFloor - 1 : 0)
+  const doorOpen = useRef(true)
+  const [doorOpenState, setDoorOpenState] = React.useState(true)
+  const previewIndex = useRef<number>(savedFloor - 1)
   const { camera } = useThree()
   const shakeOffset = useMemo(() => new Vector3(), [])
+  const elevatorAudio = useRef<HTMLAudioElement | null>(null)
+
+  const playElevatorSound = React.useCallback(() => {
+    if (elevatorAudio.current) {
+      elevatorAudio.current.currentTime = 0
+    } else {
+      elevatorAudio.current = new Audio('/ambience/elevator.mp3')
+    }
+    elevatorAudio.current.play().catch(() => {})
+  }, [])
+
+  // Reset pendingLevel on mount to prevent stuck state
+  React.useEffect(() => {
+    // Reset stuck pendingLevel after a delay to avoid racing with the Fade
+    const timeout = setTimeout(() => {
+      const state = gameStore.getState()
+      if (state.pendingLevel !== -1 && state.level === state.pendingLevel) {
+        state.setLevel(state.pendingLevel)
+      }
+    }, 2000)
+    if (savedFloor != null) {
+      startAmbientForFloor(savedFloor)
+    }
+    return () => clearTimeout(timeout)
+  }, [])
 
   const handleSelectFloor = React.useCallback((floor: number) => {
     if (
@@ -51,6 +77,10 @@ export function Elevator() {
       stateRef.current = 'closing'
       doorOpen.current = false
       setDoorOpenState(false)
+      stopAmbientSound()
+      setTimeout(() => {
+        playElevatorSound()
+      }, 150)
       timerRef.current = 0
       return
     }
@@ -59,6 +89,7 @@ export function Elevator() {
     selectedFloor.current = floor
     previewIndex.current = floor - 1
     stateRef.current = 'shaking'
+    playElevatorSound()
     timerRef.current = 0
   }, [])
 
@@ -67,8 +98,8 @@ export function Elevator() {
 
     if (state === 'closing') {
       timerRef.current += delta * 1000
-      // Wait for door to close (~800ms) then pause 500ms
       if (timerRef.current > 1300) {
+        // Wait for door to close (~800ms) then pause 500ms
         selectedFloor.current = pendingFloor.current
         previewIndex.current = pendingFloor.current! - 1
         pendingFloor.current = null
@@ -86,10 +117,13 @@ export function Elevator() {
       )
       camera.position.add(shakeOffset)
 
-      if (timerRef.current > 2000) {
+      if (timerRef.current > 3000) {
         stateRef.current = 'arrived'
         doorOpen.current = true
         setDoorOpenState(true)
+        if (selectedFloor.current != null) {
+          startAmbientForFloor(selectedFloor.current)
+        }
         if (selectedFloor.current != null) {
           gameStore.getState().setElevatorFloor(selectedFloor.current)
         }
@@ -262,7 +296,7 @@ function ElevatorDoor({
 
   useFrame((_, delta) => {
     const target = open ? 1 : 0
-    const speed = 0.8
+    const speed = 1
     if (target > progress.current) {
       progress.current = Math.min(progress.current + delta * speed, 1)
     } else {
@@ -575,6 +609,7 @@ function ControlPanel({
       if (lockedRef.current) return
       if (hoveredIndex.current !== null) {
         const floor = buttonCount - hoveredIndex.current
+        new Audio('/ambience/elevator-button.mp3').play().catch(() => {})
         onSelectFloor?.(floor)
       }
     }
