@@ -7,6 +7,7 @@ import { LocomotionConfig } from '../system/locomotion'
 import { BarrelRack } from '../entities/cellar/BarrelRack'
 import { WineRack } from '../entities/cellar/WineRack'
 import { Support } from '../entities/cellar/Support'
+import { FootstepSound, tileFootstep } from '../system/footsteps'
 
 export function Cellar() {
   const brick = useTexture({
@@ -40,6 +41,7 @@ export function Cellar() {
       }}
       floorTexture={ground.map}
       floorMaterialProps={{ ...ground, color: '#abb4ef' }}>
+      <FootstepSound sound={tileFootstep} />
       <SpawnPoint position={[-0.66, 0.1, 0.9]} rotation={[0, Math.PI, 0]} />
       <LocomotionConfig
         speed={0.75}
@@ -47,7 +49,6 @@ export function Cellar() {
         bobFrequency={1.4}
         cameraHeight={0.18}
       />
-
       {/* Warm dim cellar lighting */}
       <ambientLight color="#644824" intensity={1} position={[0.53, 0, 0.33]} />
       <pointLight
@@ -62,7 +63,6 @@ export function Cellar() {
         intensity={3.5}
         position={[0.5, 1.2, -0.07]}
       />
-
       {/* Right barrel rack */}
       <BarrelRack
         position={[0.39, 0, 1.79]}
@@ -76,7 +76,6 @@ export function Cellar() {
         position={[1.3, 0, 1.79]}
         rotation={[3.14, -1.2246467991473532e-16, 3.14]}
       />
-
       <BarrelRack
         position={[-1.42, 0, 1.79]}
         rotation={[3.14, -1.2246467991473532e-16, 3.14]}

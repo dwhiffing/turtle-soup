@@ -17,6 +17,7 @@ import { LEVELS, PREVIEW_IMAGES } from './index'
 import { SpawnPoint } from '../entities/spawnPoint'
 import { LocomotionConfig } from '../system/locomotion'
 import { gameStore } from '../gameStore'
+import { carpetFootstep, FootstepSound } from '../system/footsteps'
 import { startAmbientForFloor, stopAmbientSound } from './ambientSound'
 import { useWoodTexture, useWoodTexture2 } from '../entities/cellar/woodTexture'
 import Light from '../entities/light'
@@ -163,12 +164,14 @@ export function Elevator() {
         distance={1.5}
         color="#9d855e"
       />
+      <FootstepSound sound={carpetFootstep} />
       <SpawnPoint position={[0, 0.1, 0.7]} rotation={[0, Math.PI, 0]} />
       <LocomotionConfig
-        speed={0.75}
-        bobAmplitude={0.0175}
-        bobFrequency={1.4}
+        speed={0.6}
+        bobAmplitude={0.012}
+        bobFrequency={1.3}
         cameraHeight={0.18}
+        stepOffset={150}
       />
       <ambientLight color="#9d855e" intensity={1} />
       <pointLight

@@ -20,10 +20,11 @@ export function Graveyard() {
       customFloor={<GraveyardFloor />}>
       <FootstepSound sound={dirtFootstep} />
       <LocomotionConfig
-        speed={1}
+        speed={0.6}
         bobAmplitude={0.014}
-        bobFrequency={1.2}
+        bobFrequency={0.9}
         cameraHeight={0.17}
+        stepOffset={150}
       />
 
       <SpawnPoint position={[-0.04, 0.05, -0.03]} rotation={[0, 0, 0]} />

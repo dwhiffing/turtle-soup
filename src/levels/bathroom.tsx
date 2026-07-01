@@ -29,7 +29,7 @@ export function Bathroom() {
       <LocomotionConfig
         speed={0.5}
         bobAmplitude={0.0175}
-        bobFrequency={1.4}
+        bobFrequency={1.2}
         cameraHeight={0.18}
       />
 

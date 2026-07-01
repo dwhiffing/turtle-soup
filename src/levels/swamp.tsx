@@ -20,10 +20,11 @@ export function Swamp() {
       customFloor={<WaterFloor />}>
       <FootstepSound sound={swampFootstep} />
       <LocomotionConfig
-        speed={0.4}
+        speed={0.35}
         bobAmplitude={0.03}
-        bobFrequency={0.8}
-        cameraHeight={-0.1}
+        bobFrequency={0.75}
+        cameraHeight={-0.15}
+        stepOffset={100}
       />
 
       <SpawnPoint position={[-0.96, 0.1, 1.49]} rotation={[0, 2.4, 0]} />

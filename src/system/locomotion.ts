@@ -9,6 +9,8 @@ export interface LocomotionOptions {
   bobAmplitude: number
   /** Bob cycles per second */
   bobFrequency: number
+  /** How many ms before the bob bottoms out to play the footstep sound (default 0) */
+  stepOffset?: number
 }
 
 export interface LocomotionContextValue {

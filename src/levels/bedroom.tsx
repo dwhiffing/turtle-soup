@@ -35,10 +35,11 @@ export function Bedroom() {
       <FootstepSound sound={carpetFootstep} />
       <SpawnPoint position={[-0.82, 0.1, 0.93]} rotation={[0, Math.PI, 0]} />
       <LocomotionConfig
-        speed={0.75}
-        bobAmplitude={0.0175}
-        bobFrequency={1.4}
+        speed={0.5}
+        bobAmplitude={0.015}
+        bobFrequency={1.3}
         cameraHeight={0.18}
+        stepOffset={170}
       />
 
       {/* Baseboards */}

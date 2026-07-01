@@ -25,6 +25,7 @@ export function CornMaze() {
         bobAmplitude={0.0175}
         bobFrequency={1.4}
         cameraHeight={0.18}
+        stepOffset={150}
       />
 
       <SpawnPoint position={[0.14, 0.1, 0.3]} rotation={[-0.1, 2.34, 0]} />

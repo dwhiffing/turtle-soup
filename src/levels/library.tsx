@@ -33,10 +33,11 @@ export function Library() {
         rotation={[0, Math.PI / 2, 0]}
       />
       <LocomotionConfig
-        speed={0.9}
+        speed={0.7}
         bobAmplitude={0.015}
-        bobFrequency={1.3}
+        bobFrequency={1.1}
         cameraHeight={0.3}
+        stepOffset={150}
       />
       <ambientLight intensity={0.2} color={'#ee9900'} />
 

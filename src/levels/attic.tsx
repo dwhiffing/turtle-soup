@@ -8,6 +8,7 @@ import { useWoodTexture } from '../entities/cellar/woodTexture'
 import { NightSkybox } from '../entities/bedroom/nightSkybox'
 import { RigidBody } from '@react-three/rapier'
 import { MeshReflectorMaterial } from '@react-three/drei'
+import { FootstepSound, woodFootstep } from '../system/footsteps'
 
 export function Attic() {
   const [spotTarget, setSpotTarget] = useState<Object3D | undefined>(undefined)
@@ -28,11 +29,14 @@ export function Attic() {
         position={[-0.67, 0.1, 1.31]}
         rotation={[0, Math.PI - 0.2, 0]}
       />
+      <FootstepSound sound={woodFootstep} />
+
       <LocomotionConfig
-        speed={0.75}
+        speed={0.5}
         bobAmplitude={0.0175}
-        bobFrequency={1.4}
+        bobFrequency={1.1}
         cameraHeight={0.18}
+        stepOffset={200}
       />
       <NightSkybox />
 

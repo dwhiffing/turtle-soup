@@ -92,7 +92,14 @@ export function FootstepSound({
   sound: ((actx: AudioContext, variant: number) => void) | null
 }) {
   const ctx = use(FootstepContext)
-  if (ctx) ctx.setSound(sound as FootstepSoundFn | null)
+  useEffect(() => {
+    if (!ctx) return
+    const prev = ctx.getSound()
+    ctx.setSound(sound as FootstepSoundFn | null)
+    return () => {
+      ctx.setSound(prev)
+    }
+  }, [ctx, sound])
   return null
 }
 
@@ -112,11 +119,14 @@ export const dirtFootstep = makeClipFootstep(
 )
 
 export const woodFootstep = makeClipFootstep('/steps/walk-wood.mp3', [
-  [0.1, 0.2],
-  [0.9, 1.1],
-  [1.9, 2.1],
-  [3, 3.2],
-  [4.1, 4.3],
+  [0.1, 0.7],
+  [0.8, 1.4],
+  [1.5, 2.1],
+  [2.2, 2.8],
+  [2.9, 3.5],
+  [3.5, 4.3],
+  [4.35, 4.95],
+  [5.0, 5.75],
 ])
 
 export const swampFootstep = makeClipFootstep(
@@ -139,30 +149,11 @@ export const carpetFootstep = makeClipFootstep('/steps/walk-carpet.mp3', [
   [3.25, 3.8],
 ])
 
-/** Hard tile click (bathroom, concrete) — 5 variants */
-export function tileFootstep(actx: AudioContext) {
-  const now = actx.currentTime
-
-  // Soft boot: lighter version of variant 1 — shorter, lower volume, less high-end bite
-  const buf = actx.createBuffer(1, actx.sampleRate * 0.07, actx.sampleRate)
-  const data = buf.getChannelData(0)
-  for (let i = 0; i < data.length; i++)
-    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 5)
-  const src = actx.createBufferSource()
-  src.buffer = buf
-  const lo = actx.createBiquadFilter()
-  lo.type = 'lowpass'
-  lo.frequency.value = 400
-  const hi = actx.createBiquadFilter()
-  hi.type = 'highpass'
-  hi.frequency.value = 2200
-  const loGain = actx.createGain()
-  loGain.gain.setValueAtTime(0.28, now)
-  loGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07)
-  const hiGain = actx.createGain()
-  hiGain.gain.setValueAtTime(0.08, now)
-  hiGain.gain.exponentialRampToValueAtTime(0.001, now + 0.02)
-  src.connect(lo).connect(loGain).connect(actx.destination)
-  src.connect(hi).connect(hiGain).connect(actx.destination)
-  src.start(now)
-}
+export const tileFootstep = makeClipFootstep('/steps/walk-tile.mp3', [
+  [0.1, 0.5],
+  [0.6, 1.2],
+  [1.3, 2.2],
+  [2.3, 2.8],
+  [2.9, 3.6],
+  // [3.7, 4.2],
+])

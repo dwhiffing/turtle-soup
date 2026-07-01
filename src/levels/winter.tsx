@@ -21,10 +21,11 @@ export function Winter() {
       customFloor={<FrozenLake />}>
       <FootstepSound sound={dirtFootstep} />
       <LocomotionConfig
-        speed={0.5}
+        speed={0.3}
         bobAmplitude={0.01}
-        bobFrequency={1.3}
+        bobFrequency={0.7}
         cameraHeight={0}
+        stepOffset={200}
       />
 
       <SpawnPoint position={[0.27, 0.24, 1.01]} rotation={[0, Math.PI, 0]} />

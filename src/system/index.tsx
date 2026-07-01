@@ -3,7 +3,6 @@ import { Physics } from '@react-three/rapier'
 import { createWorld } from 'koota'
 import { WorldProvider } from 'koota/react'
 import { createContext, use, useMemo, useRef, type ReactNode } from 'react'
-import { Vector3 } from 'three'
 import { DEBUG_PHYSICS } from '../constants'
 import {
   controllerInputSystem,
@@ -11,27 +10,23 @@ import {
   setLocomotion,
 } from './controller/system'
 import { useFootstepSound } from './footsteps'
-import { Controllable, PhysicsBody } from './traits'
 import {
   LocomotionContext,
   LocomotionContextValue,
   LocomotionOptions,
 } from './locomotion'
 
-const FOOTSTEP_INTERVAL = 0.6
-
 const NestedCheck = createContext(false)
 export function RootProviders({ children }: { children: ReactNode }) {
   const world = useMemo(() => createWorld(), [])
   const isNested = use(NestedCheck)
   const footstepCtx = useFootstepSound()
-  const stepTimer = useRef(0)
   const actxRef = useRef<AudioContext | null>(null)
-  const lastPos = useRef<Vector3 | null>(null)
   const lastSoundFn = useRef<ReturnType<
     NonNullable<typeof footstepCtx>['getSound']
   > | null>(null)
   const bobPhase = useRef(0)
+  const lastStepPhase = useRef(-1)
   const bobWeight = useRef(0)
   const locomotionRef = useRef<LocomotionOptions>({
     cameraHeight: 0,
@@ -73,34 +68,30 @@ export function RootProviders({ children }: { children: ReactNode }) {
     const soundFn = footstepCtx.getSound()
     if (!soundFn) return
 
-    // Level changed — reset spawn position so no footstep fires on arrival
+    // Level changed — reset so no footstep fires on arrival
     if (soundFn !== lastSoundFn.current) {
       lastSoundFn.current = soundFn
-      lastPos.current = null
+      lastStepPhase.current = -1
     }
 
-    stepTimer.current -= delta
-    if (stepTimer.current > 0) return
-
-    // Timer expired — check if we actually moved since last footstep
-    for (const entity of world.query(Controllable)) {
-      const phys = entity.get(PhysicsBody)?.api as any
-      const t = phys?.current?.translation?.()
-      if (!t) break
-      if (!lastPos.current) {
-        lastPos.current = new Vector3(t.x, t.y, t.z)
-        break
-      }
-      const dx = t.x - lastPos.current.x
-      const dz = t.z - lastPos.current.z
-      if (isMovementKeyDown() && Math.sqrt(dx * dx + dz * dz) > 0.1) {
+    // Footstep fires when bob phase crosses the trigger point before bottom-out.
+    // Bottom-out is at phase = 3π/2 (sin = -1). stepOffset (ms) shifts the
+    // trigger earlier in the cycle.
+    if (moving && frequency > 0) {
+      const offsetRad =
+        ((loco.stepOffset ?? 150) / 1000) * frequency * Math.PI * 2
+      const triggerPhase = 1.5 * Math.PI - offsetRad
+      // Normalize current phase to [0, 2π)
+      const fullCycle = Math.PI * 2
+      const curr = ((bobPhase.current % fullCycle) + fullCycle) % fullCycle
+      const currCycle = Math.floor(bobPhase.current / fullCycle)
+      // Fire once per cycle when we cross the trigger point
+      if (curr >= triggerPhase && lastStepPhase.current < currCycle) {
+        lastStepPhase.current = currCycle
         if (!actxRef.current) actxRef.current = new AudioContext()
         soundFn(actxRef.current, footstepCtx.getVariant())
-        lastPos.current.set(t.x, t.y, t.z)
       }
-      break
     }
-    stepTimer.current = FOOTSTEP_INTERVAL
   })
 
   return (

@@ -20,10 +20,11 @@ export function DockScene() {
       customFloor={<Lake />}>
       <FootstepSound sound={woodFootstep} />
       <LocomotionConfig
-        speed={0.9}
+        speed={0.6}
         bobAmplitude={0.01}
-        bobFrequency={0.5}
+        bobFrequency={1}
         cameraHeight={0.19}
+        stepOffset={150}
       />
 
       <SpawnPoint
