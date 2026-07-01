@@ -167,7 +167,7 @@ export function Elevator() {
         color="#9d855e"
       />
       <FootstepSound sound={carpetFootstep} />
-      <SpawnPoint position={[0, 0.1, 0.7]} rotation={[0, Math.PI, 0]} />
+      <SpawnPoint position={[0, 0.1, 0.16]} rotation={[0, Math.PI, 0]} />
       <LocomotionConfig
         speed={0.6}
         bobAmplitude={0.012}
@@ -737,7 +737,9 @@ function FloorPreview({
   doorOpen: React.RefObject<boolean>
   stateRef: React.RefObject<ElevatorState>
 }) {
-  const textures = useTexture(PREVIEW_IMAGES.map((img) => asset(`/previews/${img}`)))
+  const textures = useTexture(
+    PREVIEW_IMAGES.map((img) => asset(`/previews/${img}`)),
+  )
   const matRef = useRef<import('three').MeshStandardMaterial>(null)
 
   useFrame(() => {

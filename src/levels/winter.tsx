@@ -40,7 +40,7 @@ export function Winter() {
         angle={Math.PI / 2.2}
         position={[-2.81, 4.5, 2]}
         castShadow
-        shadow-mapSize={[10000, 10000]}
+        shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.001}
         target={spotTarget}
       />
@@ -311,12 +311,12 @@ function Igloo(props: { position?: [number, number, number] }) {
             <CuboidCollider
               key="entrance-left"
               args={[0.02, 0.1, wallLength / 2]}
-              position={[v0x - 0.075, 0, v0z + wallLength / 2]}
+              position={[v0x - 0.1, 0, v0z + wallLength / 2]}
             />,
             <CuboidCollider
               key="entrance-right"
               args={[0.02, 0.1, wallLength / 2]}
-              position={[v1x + 0.125, 0, v1z + wallLength / 2]}
+              position={[v1x + 0.1, 0, v1z + wallLength / 2]}
             />,
           ]
         })()}

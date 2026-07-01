@@ -23,14 +23,23 @@ export function Controller({ level }: { level: number }) {
   const spawnRotationY = useStore(gameStore, (s) => s.spawnRotationY)
   const [x, y, z] = spawnPosition
 
+  // Freeze body on level change to prevent falling, unfreeze after teleport
   useEffect(() => {
-    bodyRef.current?.setTranslation({ x: x, y: y, z: z }, true)
-    bodyRef.current?.setLinvel({ x: 0, y: 0, z: 0 }, true)
-    bodyRef.current?.setAngvel({ x: 0, y: 0, z: 0 }, true)
+    const body = bodyRef.current
+    if (!body) return
+    body.setBodyType(2, true) // 2 = kinematic — immune to gravity
+    body.setTranslation({ x, y, z }, true)
+    body.setLinvel({ x: 0, y: 0, z: 0 }, true)
+    body.setAngvel({ x: 0, y: 0, z: 0 }, true)
     if (perspCamRef.current) {
       perspCamRef.current.rotation.set(0, spawnRotationY - Math.PI, 0)
     }
-  }, [level, spawnRotationY])
+    // Restore to dynamic after a frame so physics resumes
+    const raf = requestAnimationFrame(() => {
+      body.setBodyType(0, true) // 0 = dynamic
+    })
+    return () => cancelAnimationFrame(raf)
+  }, [level, x, y, z, spawnRotationY])
 
   useEffect(() => {
     if (!ref.current) return
