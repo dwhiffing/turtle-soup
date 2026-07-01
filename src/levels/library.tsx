@@ -1,6 +1,8 @@
 import { useGLTF, useTexture } from '@react-three/drei'
+import { useFrame } from '@react-three/fiber'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { useMemo, useRef } from 'react'
+import * as THREE from 'three'
 import { Path, RepeatWrapping, Shape } from 'three'
 
 import { useWoodTexture } from '../entities/cellar/woodTexture'
@@ -25,17 +27,18 @@ export function Library() {
     <Room position={[0, 0, 0]} roomSize={3.5} hideEastWall>
       <NightSkybox />
 
-      {/* <FootstepSound sound={carpetFootstep} /> */}
-      {/* <RainAmbience /> */}
-      <SpawnPoint position={[-0.52, 0.1, 0.78]} rotation={[0, Math.PI, 0]} />
+      <FootstepSound sound={carpetFootstep} />
+      <SpawnPoint
+        position={[-0.52, 0.1, 0.78]}
+        rotation={[0, Math.PI / 2, 0]}
+      />
       <LocomotionConfig
-        speed={0.7}
+        speed={0.9}
         bobAmplitude={0.015}
         bobFrequency={1.3}
-        cameraHeight={0.22}
+        cameraHeight={0.3}
       />
-
-      {/* <ambientLight color="#3a2010" intensity={8} /> */}
+      <ambientLight intensity={0.2} color={'#ee9900'} />
 
       {/* Bookshelves along walls */}
       <Bookshelf position={[-1.55, 0, -0.95]} rotation={[0, Math.PI / 2, 0]} />
@@ -66,7 +69,7 @@ export function Library() {
 
       <Desk position={[1.31, 0, -0.99]} rotation={[0, -1.57, 0]} />
       <FoldingChair
-        position={[1.02, 0.04, -1.07]}
+        position={[1.02, -0.01, -1.07]}
         rotation={[0, 1.29, 0]}
         scale={1.3}
       />
@@ -226,16 +229,16 @@ function Bookshelf({
   )
 
   const bookColors = [
-    '#8b1a1a',
-    '#1a3a8b',
-    '#1a6b2a',
-    '#7a6a10',
-    '#6b1a6b',
-    '#2a5a6b',
-    '#8b4a1a',
-    '#1a4a3a',
-    '#5a1a1a',
-    '#3a3a8b',
+    '#501a1a',
+    '#1b2850',
+    '#1b3e22',
+    '#48411a',
+    '#3e1a3e',
+    '#21373f',
+    '#50321a',
+    '#1a2e29',
+    '#351a1a',
+    '#282850',
   ]
 
   return (
@@ -308,7 +311,7 @@ function Bookshelf({
                 position={[0, b.bh / 2 + 0.001, 0]}
                 rotation={[-Math.PI / 2, 0, 0]}>
                 <planeGeometry args={[b.w - border * 2, bd - border * 2]} />
-                <meshStandardMaterial color="#e8e4dc" roughness={1} />
+                <meshStandardMaterial color="#3a3936" roughness={1} />
               </mesh>
             </group>
           ))
@@ -355,7 +358,7 @@ function FloorLamp({
       <group position={position}>
         <CuboidCollider args={[0.01, 0.5, 0.01]} position={[0, 0.5, 0]} />
         {/* Pole */}
-        <mesh position={[0, 0.5, 0]} castShadow>
+        <mesh position={[0, 0.5, 0]}>
           <cylinderGeometry args={[0.012, 0.012, 1, 6]} />
           <meshStandardMaterial
             color="#2a1e0e"
@@ -373,10 +376,11 @@ function FloorLamp({
           <cylinderGeometry args={[0.1, 0.12, 0.08, 8]} />
           <meshStandardMaterial color="#1e1408" roughness={0.7} />
         </mesh>
+
         <pointLight
-          color="#e8b060"
-          intensity={12}
-          distance={4}
+          color="#f0c870"
+          intensity={7}
+          distance={5}
           position={[0, 1.05, 0]}
         />
       </group>
@@ -419,45 +423,6 @@ function Desk({
   )
 }
 
-// ── Side table ─────────────────────────────────────────────────────────────
-function SideTable({
-  position = [0, 0, 0] as [number, number, number],
-}: {
-  position?: [number, number, number]
-}) {
-  return (
-    <RigidBody type="fixed" colliders={false}>
-      <group position={position}>
-        <CuboidCollider args={[0.18, 0.17, 0.18]} position={[0, 0.17, 0]} />
-        {/* Table top */}
-        <mesh position={[0, 0.33, 0]} castShadow receiveShadow>
-          <cylinderGeometry args={[0.18, 0.18, 0.02, 10]} />
-          <meshStandardMaterial color="#3a2010" roughness={0.6} />
-        </mesh>
-        {/* Pole */}
-        <mesh position={[0, 0, 0]}>
-          <cylinderGeometry args={[0.018, 0.018, 0.66, 6]} />
-          <meshStandardMaterial color="#1e1008" roughness={0.8} />
-        </mesh>
-        {/* Base */}
-        <mesh position={[0, 0.02, 0]}>
-          <cylinderGeometry args={[0.1, 0.12, 0.04, 8]} />
-          <meshStandardMaterial color="#1e1408" roughness={0.7} />
-        </mesh>
-        {/* Cup */}
-        <mesh position={[0.02, 0.37, -0.04]} castShadow>
-          <cylinderGeometry args={[0.025, 0.02, 0.06, 8]} />
-          <meshStandardMaterial
-            color="#d4a060"
-            roughness={0.3}
-            metalness={0.5}
-          />
-        </mesh>
-      </group>
-    </RigidBody>
-  )
-}
-
 // ── Desk lamp ──────────────────────────────────────────────────────────────
 function DeskLamp({
   position = [0, 0, 0] as [number, number, number],
@@ -474,22 +439,151 @@ function DeskLamp({
         <meshStandardMaterial color="#333" metalness={0.7} roughness={0.4} />
       </mesh>
       {/* Pole */}
-      <mesh position={[0.3, 0.57, -0.1]} castShadow>
+      <mesh position={[0.3, 0.57, -0.1]}>
         <cylinderGeometry args={[0.008, 0.008, 0.18, 5]} />
         <meshStandardMaterial color="#333" metalness={0.7} roughness={0.4} />
       </mesh>
       {/* Shade (open top) */}
-      <mesh position={[0.3, 0.66, -0.1]}>
-        <cylinderGeometry args={[0.056, 0.07, 0.09, 8, 1, true]} />
+      <mesh position={[0.3, 0.66, -0.1]} castShadow>
+        <cylinderGeometry args={[0.056, 0.07, 0.09, 20, 1, true]} />
         <meshStandardMaterial color="#c8993a" roughness={0.6} side={2} />
       </mesh>
+
       <pointLight
         color="#f0c870"
-        intensity={4}
-        distance={1.5}
+        intensity={3}
+        distance={4}
         position={[0.3, 0.63, -0.1]}
       />
     </group>
+  )
+}
+
+// ── Rain glass shader ─────────────────────────────────────────────────────
+const rainVertexShader = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`
+
+const rainFragmentShader = /* glsl */ `
+  uniform float uTime;
+  uniform vec3 uColor;
+  varying vec2 vUv;
+
+  // Hash functions for procedural noise
+  float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+  }
+
+  float hash21(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * vec3(.1031, .1030, .0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+  }
+
+  // Smooth noise
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash(i);
+    float b = hash(i + vec2(1.0, 0.0));
+    float c = hash(i + vec2(0.0, 1.0));
+    float d = hash(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+
+  // Single raindrop trail — returns brightness
+  float drop(vec2 uv, float t, float speed, float seed) {
+    // Each drop occupies a vertical column
+    float col = floor(uv.x * 12.0 + seed * 100.0);
+    float colHash = hash21(vec2(col, seed));
+
+    // Only some columns have drops
+    if (colHash > 0.5) return 0.0;
+
+    float x = fract(uv.x * 12.0 + seed * 100.0);
+    // Wobble the column center
+    float cx = 0.5 + sin(uv.y * 8.0 + colHash * 6.28 + t * 0.5) * 0.12;
+    float dx = x - cx;
+
+    // Drop head position — falls down over time
+    float dropY = fract(-t * speed * (0.3 + colHash * 0.7) + colHash * 10.0);
+    float dy = fract(uv.y) - dropY;
+
+    // Head — bright rounded dot
+    float head = smoothstep(0.06, 0.0, length(vec2(dx * 2.0, dy * 4.0)));
+
+    // Trail behind the head — thick streak above
+    float trail = smoothstep(0.04, 0.0, abs(dx))
+                * smoothstep(0.0, 0.04, dy)
+                * smoothstep(0.5, 0.0, dy)
+                * 0.4;
+
+    return head + trail;
+  }
+
+  void main() {
+    vec2 uv = vUv;
+    float t = uTime;
+
+    // Layer several drop fields at different scales/speeds
+    float drops = 0.0;
+    drops += drop(uv, t, 0.35, 0.0);
+    drops += drop(uv * 1.5 + 0.3, t, 0.25, 1.7);
+    drops += drop(uv * 0.8 + 0.7, t, 0.45, 3.1);
+    drops += drop(uv * 2.0 + 1.2, t, 0.3, 5.3);
+
+    drops = clamp(drops, 0.0, 1.0);
+
+    // Base glass: dark, slightly transparent
+    vec3 col = uColor;
+
+    // Drops add a subtle bright refraction-like highlight
+    col += drops * vec3(0.12, 0.15, 0.2);
+
+    // Slight overall distortion shimmer
+    float shimmer = noise(uv * 30.0 + t * 0.2) * 0.03;
+    col += shimmer;
+
+    float alpha = 0.75 + drops * 0.15;
+
+    gl_FragColor = vec4(col, alpha);
+  }
+`
+
+function RainGlass({ width, height }: { width: number; height: number }) {
+  const matRef = useRef<THREE.ShaderMaterial>(null)
+
+  const uniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uColor: { value: new THREE.Color('#1a2a3a') },
+    }),
+    [],
+  )
+
+  useFrame((_, delta) => {
+    if (matRef.current) {
+      matRef.current.uniforms.uTime.value += delta * 2
+    }
+  })
+
+  return (
+    <mesh rotation={[0, Math.PI / 2, 0]}>
+      <planeGeometry args={[width, height]} />
+      <shaderMaterial
+        ref={matRef}
+        vertexShader={rainVertexShader}
+        fragmentShader={rainFragmentShader}
+        uniforms={uniforms}
+        transparent
+        side={THREE.DoubleSide}
+      />
+    </mesh>
   )
 }
 
@@ -597,17 +691,8 @@ function EastWallWithWindows() {
       {/* Window fills: glass, frames, dividers, lights */}
       {windows.map((win, i) => (
         <group key={i} position={[x + t, win.y, win.z]}>
-          {/* Glass */}
-          <mesh rotation={[0, Math.PI / 2, 0]}>
-            <boxGeometry args={[winW, winH, 0.01]} />
-            <meshStandardMaterial
-              color="#1a2a3a"
-              roughness={0.05}
-              metalness={0.1}
-              transparent
-              opacity={0.75}
-            />
-          </mesh>
+          {/* Glass with rain */}
+          <RainGlass width={winW} height={winH} />
           {/* Window sill (reveal around hole) */}
           {[
             // top
@@ -640,102 +725,8 @@ function EastWallWithWindows() {
             <boxGeometry args={[winW, 0.02, 0.025]} />
             <meshStandardMaterial color={frameColor} roughness={0.8} />
           </mesh>
-          {/* Glow from outside */}
-          <pointLight
-            color="#3a5070"
-            intensity={2}
-            distance={2}
-            position={[-0.3, 0, 0]}
-          />
         </group>
       ))}
     </group>
   )
-}
-
-// ── Ambient rain + occasional thunder ──────────────────────────────────────
-function useRainAudio() {
-  const actxRef = useRef<AudioContext | null>(null)
-  const stopRef = useRef<(() => void) | null>(null)
-
-  useEffect(() => {
-    const actx = new AudioContext()
-    actxRef.current = actx
-
-    // White-noise rain
-    const bufLen = actx.sampleRate * 2
-    const rainBuf = actx.createBuffer(1, bufLen, actx.sampleRate)
-    const data = rainBuf.getChannelData(0)
-    for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1
-
-    const rainSrc = actx.createBufferSource()
-    rainSrc.buffer = rainBuf
-    rainSrc.loop = true
-
-    // Band-pass to make it sound like rain
-    const bp = actx.createBiquadFilter()
-    bp.type = 'bandpass'
-    bp.frequency.value = 1200
-    bp.Q.value = 0.4
-
-    const lp = actx.createBiquadFilter()
-    lp.type = 'lowpass'
-    lp.frequency.value = 3000
-
-    const rainGain = actx.createGain()
-    rainGain.gain.value = 0.08
-
-    rainSrc.connect(bp).connect(lp).connect(rainGain).connect(actx.destination)
-    rainSrc.start()
-
-    // Occasional thunder rumbles
-    let thunderTimeout: ReturnType<typeof setTimeout>
-    function scheduleThunder() {
-      const delay = 8000 + Math.random() * 20000
-      thunderTimeout = setTimeout(() => {
-        playThunder(actx)
-        scheduleThunder()
-      }, delay)
-    }
-    scheduleThunder()
-
-    stopRef.current = () => {
-      clearTimeout(thunderTimeout)
-      rainSrc.stop()
-      actx.close()
-    }
-
-    return () => {
-      stopRef.current?.()
-    }
-  }, [])
-}
-
-function playThunder(actx: AudioContext) {
-  const now = actx.currentTime
-  const duration = 1.5 + Math.random() * 2.5
-
-  const buf = actx.createBuffer(1, actx.sampleRate * duration, actx.sampleRate)
-  const data = buf.getChannelData(0)
-  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
-
-  const src = actx.createBufferSource()
-  src.buffer = buf
-
-  const lp = actx.createBiquadFilter()
-  lp.type = 'lowpass'
-  lp.frequency.value = 180
-
-  const gain = actx.createGain()
-  gain.gain.setValueAtTime(0, now)
-  gain.gain.linearRampToValueAtTime(0.55 + Math.random() * 0.3, now + 0.05)
-  gain.gain.exponentialRampToValueAtTime(0.001, now + duration)
-
-  src.connect(lp).connect(gain).connect(actx.destination)
-  src.start(now)
-}
-
-function RainAmbience() {
-  useRainAudio()
-  return null
 }

@@ -10,7 +10,7 @@ import { Winter } from './winter'
 import { Graveyard } from './graveyard'
 import { DockScene } from './dock'
 import { Library } from './library'
-import { Greenhouse } from './greenhouse'
+// import { Greenhouse } from './greenhouse'
 
 export const LEVELS = [
   Elevator,
@@ -25,7 +25,7 @@ export const LEVELS = [
   Graveyard, // fall
   DockScene, // summer
   Library, // warm rain/thunderstorm fall
-  Greenhouse, // spring
+  // Greenhouse, // spring
   // Grief (hello?) fall
 ]
 

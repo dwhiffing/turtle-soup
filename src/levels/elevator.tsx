@@ -641,10 +641,11 @@ function ControlPanel({
       </mesh>
       {/* Floor buttons - 2 columns */}
       {Array.from({ length: buttonCount }, (_, i) => {
-        const row = Math.floor(i / 2)
-        const col = i % 2
-        const x = col === 0 ? colSpacing / 2 : -colSpacing / 2
-        const y = buttonsTop - row * rowSpacing
+        const ri = buttonCount - 1 - i
+        const row = Math.floor(ri / 2)
+        const col = ri % 2
+        const x = col === 0 ? -colSpacing / 2 : colSpacing / 2
+        const y = -buttonsTop + row * rowSpacing
         return (
           <group key={i} position={[x, y, 0.025]}>
             <Text
