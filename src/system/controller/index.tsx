@@ -1,6 +1,6 @@
 import { useWorld } from 'koota/react'
-import { useEffect, useRef } from 'react'
-import { type Object3D } from 'three'
+import { useEffect, useRef, useState } from 'react'
+import { type Object3D, PerspectiveCamera as PerspectiveCameraImpl } from 'three'
 import { Controllable, Mesh, PhysicsBody } from '../traits'
 import { PerspectiveCamera, PointerLockControls } from '@react-three/drei'
 import { RigidBody, CylinderCollider } from '@react-three/rapier'
@@ -12,6 +12,7 @@ export function Controller({ level }: { level: number }) {
   const bodyRef = useRef<any>(null)
   const perspCamRef = useRef<any>(null)
   const ref = useRef<Object3D>(null)
+  const [stableCamera, setStableCamera] = useState<PerspectiveCameraImpl | null>(null)
   const spawnPosition = useStore(gameStore, (s) => s.spawnPosition)
   const spawnRotationY = useStore(gameStore, (s) => s.spawnRotationY)
   const [x, y, z] = spawnPosition
@@ -39,33 +40,26 @@ export function Controller({ level }: { level: number }) {
 
   return (
     <group ref={ref}>
+      {stableCamera && <PointerLockControls camera={stableCamera} />}
       <RigidBody
         colliders={false}
         lockRotations
         ref={bodyRef}
         type="dynamic"
-        position={[x, y, z]}
+        position={[0, 0, 0]}
         mass={1}>
         <CylinderCollider args={[0.45, 0.15]} />
         <PerspectiveCamera
-          ref={perspCamRef}
+          ref={(cam: any) => {
+            perspCamRef.current = cam
+            if (cam && !stableCamera) setStableCamera(cam)
+          }}
           makeDefault
           name="playerCamera"
           fov={75}
           position={[0, 0.18, 0]}
           zoom={1.6}
           rotation={[0, -Math.PI, 0]}
-        />
-        <PointerLockControls
-          ref={(controls: any) => {
-            if (controls && !controls.isLocked) {
-              try {
-                controls.lock()
-              } catch {}
-            }
-          }}
-          enabled
-          camera={perspCamRef.current}
         />
       </RigidBody>
     </group>
