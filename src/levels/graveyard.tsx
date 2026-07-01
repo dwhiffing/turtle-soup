@@ -26,131 +26,94 @@ export function Graveyard() {
         cameraHeight={0.17}
       />
 
-      <SpawnPoint position={[0.41, 0.05, -2.95]} rotation={[0, 0, 0]} />
+      <SpawnPoint position={[-0.04, 0.05, -0.03]} rotation={[0, 0, 0]} />
       <MistLayer />
 
       {/* Deep night ambient */}
       <ambientLight color="#253246" intensity={15} />
       {/* Eerie backlight glow — moonlight from behind */}
       <pointLight
+        castShadow
         color="#3a5070"
-        intensity={120}
+        intensity={150}
         distance={14}
-        position={[0, 1.5, -3.5]}
+        position={[-0.11, 1.5, -0.23]}
       />
       <pointLight
+        castShadow
         color="#1e2a3a"
         intensity={60}
         distance={8}
         position={[-1.5, 0.8, 0]}
       />
 
-      {/* Gravestones — arched slabs */}
-      <Gravestone
-        position={[-1.1, 0, 0.4]}
-        rotation={[0, 0.15, 0]}
-        scale={1.1}
-        tilt={0.04}
-      />
-      <Gravestone
-        position={[-0.6, 0, -0.3]}
-        rotation={[0, -0.1, 0]}
-        scale={0.95}
-      />
-      <Gravestone
-        position={[-0.2, 0, 0.7]}
-        rotation={[0, 0.05, 0]}
-        scale={1.0}
-        tilt={-0.03}
-      />
-      <Gravestone
-        position={[0.5, 0, 0.2]}
-        rotation={[0, 0.2, 0]}
-        scale={1.05}
-      />
-      <Gravestone
-        position={[0.9, 0, -0.5]}
-        rotation={[0, -0.08, 0]}
-        scale={0.9}
-        tilt={0.05}
-      />
-      <Gravestone
-        position={[1.4, 0, 0.6]}
-        rotation={[0, -0.2, 0]}
-        scale={1.1}
-      />
-      <Gravestone
-        position={[1.6, 0, -0.1]}
-        rotation={[0, 0.12, 0]}
-        scale={0.85}
-        tilt={-0.04}
-      />
-      <Gravestone
-        position={[-1.5, 0, -0.8]}
-        rotation={[0, 0.25, 0]}
-        scale={1.2}
-      />
-      <Gravestone
-        position={[0.2, 0, -1.1]}
-        rotation={[0, -0.15, 0]}
-        scale={1.0}
-        tilt={0.06}
-      />
-      <Gravestone
-        position={[1.1, 0, -1.4]}
-        rotation={[0, 0.1, 0]}
-        scale={0.95}
-      />
-      <Gravestone
-        position={[-0.9, 0, -1.6]}
-        rotation={[0, -0.2, 0]}
-        scale={1.1}
-        tilt={0.03}
-      />
+      {/* Gravestones and crosses in concentric rings facing spawn point */}
+      {(() => {
+        const minDist = 0.5
+        const placed: [number, number][] = []
+        const elements: React.ReactElement[] = []
+        const rings = [
+          { radius: 0.6, count: 5, scale: 1.0 },
+          { radius: 1.1, count: 8, scale: 1.05 },
+          { radius: 1.7, count: 13, scale: 1.0 },
+          { radius: 2.4, count: 18, scale: 0.95 },
+          { radius: 3.2, count: 20, scale: 0.9 },
+        ]
+        rings.forEach((ring, ri) => {
+          for (let i = 0; i < ring.count; i++) {
+            const angle = (i / ring.count) * Math.PI * 2 + ri * 0.5
+            const jx = Math.sin(ri * 83 + i * 61.7) * 0.3
+            const jz = Math.sin(ri * 147 + i * 43.3) * 0.3
+            const x = Math.cos(angle) * ring.radius + jx
+            const z = Math.sin(angle) * ring.radius + jz
+            const tooClose = placed.some(
+              ([px, pz]) => (px - x) ** 2 + (pz - z) ** 2 < minDist ** 2,
+            )
+            if (tooClose) continue
+            placed.push([x, z])
+            const rot = Math.atan2(-0.04 - x, -0.03 - z)
+            const tilt = Math.sin(ri * 67 + i * 53.1) * 0.06
+            const useCross = (ri + i) % 3 === 0
+            const Component = useCross ? Cross : Gravestone
+            elements.push(
+              <Component
+                key={`grave-${ri}-${i}`}
+                position={[x, 0, z]}
+                rotation={[0, rot, 0]}
+                scale={ring.scale + Math.sin(i * 29.3) * 0.15}
+                tilt={tilt}
+              />,
+            )
+          }
+        })
+        return elements
+      })()}
 
-      {/* Crosses */}
-      <Cross
-        position={[-0.4, 0, 0.0]}
-        rotation={[0, 0.3, 0]}
-        scale={1.2}
-        tilt={0.05}
-      />
-      <Cross position={[0.1, 0, -0.6]} rotation={[0, -0.1, 0]} scale={1.4} />
-      <Cross
-        position={[0.8, 0, 0.9]}
-        rotation={[0, 0.2, 0]}
-        scale={1.0}
-        tilt={-0.04}
-      />
-      <Cross
-        position={[-1.3, 0, 0.9]}
-        rotation={[0, -0.15, 0]}
-        scale={1.1}
-        tilt={0.06}
-      />
-      <Cross position={[1.5, 0, -1.0]} rotation={[0, 0.05, 0]} scale={0.9} />
-      <Cross
-        position={[-0.5, 0, -2.0]}
-        rotation={[0, 0.1, 0]}
-        scale={1.3}
-        tilt={0.07}
-      />
-      <Cross position={[0.4, 0, -1.8]} rotation={[0, -0.25, 0]} scale={1.0} />
-
-      {/* Dead trees */}
-      <DeadTree position={[-2.0, 0, 1.5]} rotation={[0, 0.4, 0]} scale={1.6} />
-      <DeadTree position={[2.1, 0, 1.2]} rotation={[0, -0.5, 0]} scale={1.8} />
-      <DeadTree position={[-2.3, 0, -1.0]} rotation={[0, 0.8, 0]} scale={1.4} />
-      <DeadTree position={[2.4, 0, -0.8]} rotation={[0, -0.3, 0]} scale={1.5} />
-      <DeadTree
-        position={[-0.4, 0, -4.29]}
-        rotation={[0, 0.2, 0]}
-        scale={2.0}
-      />
-      <DeadTree position={[-1.5, 0, -2.8]} rotation={[0, 1.1, 0]} scale={1.7} />
-      <DeadTree position={[1.6, 0, -2.6]} rotation={[0, -0.7, 0]} scale={1.6} />
-      <DeadTree position={[-3.0, 0, 0.2]} rotation={[0, 0.6, 0]} scale={1.9} />
-      <DeadTree position={[3.2, 0, 0.4]} rotation={[0, -1.0, 0]} scale={2.1} />
+      {/* Dead trees in concentric rings with increasing density */}
+      {[
+        { radius: 2.5, count: 6, scale: 1.5 },
+        { radius: 3.8, count: 10, scale: 1.7 },
+        { radius: 5.2, count: 16, scale: 1.9 },
+        { radius: 6.8, count: 22, scale: 2.0 },
+        { radius: 8.5, count: 30, scale: 2.1 },
+      ].flatMap((ring, ri) =>
+        Array.from({ length: ring.count }, (_, i) => {
+          const angle = (i / ring.count) * Math.PI * 2 + ri * 0.4
+          const jx = Math.sin(ri * 100 + i * 73.1) * 0.5
+          const jz = Math.sin(ri * 200 + i * 37.7) * 0.5
+          const x = Math.cos(angle) * ring.radius + jx
+          const z = Math.sin(angle) * ring.radius + jz
+          const rot = Math.sin(ri * 50 + i * 23.3) * Math.PI
+          return (
+            <DeadTree
+              key={`tree-${ri}-${i}`}
+              position={[x, 0, z]}
+              rotation={[0, rot, 0]}
+              scale={ring.scale + Math.sin(i * 17.3) * 0.2}
+            />
+          )
+        }),
+      )}
     </Room>
   )
 }
@@ -412,21 +375,21 @@ void main() {
     fbm(p * 0.4 + vec2(8.0, 0.0),   PERIOD)
   ) * 2.0 - 1.0;
   float n = fbm(p + warp * 2.5, PERIOD);
-  float alpha = smoothstep(0.2, 0.65, n) * 0.06;
+  float alpha = smoothstep(0.2, 0.65, n) * 0.1;
   gl_FragColor = vec4(1.0, 1.0, 1.0, alpha);
 }
 `
 
 const MIST_LAYERS = [
-  { y: 0.10, seed: [0.0,  0.0 ], speedX: 0.16,  speedZ: 0.04  },
-  { y: 0.20, seed: [13.7, 5.3 ], speedX: -0.11, speedZ: 0.07  },
-  { y: 0.32, seed: [27.1, 19.9], speedX: 0.09,  speedZ: -0.05 },
+  { y: 0.1, seed: [0.0, 0.0], speedX: 0.16, speedZ: 0.04 },
+  { y: 0.2, seed: [13.7, 5.3], speedX: -0.11, speedZ: 0.07 },
+  { y: 0.32, seed: [27.1, 19.9], speedX: 0.09, speedZ: -0.05 },
 ]
 
 function MistLayer() {
   const uniforms = useMemo(
     () =>
-      MIST_LAYERS.map(layer => ({
+      MIST_LAYERS.map((layer) => ({
         uTime: { value: 0 },
         uSeed: { value: layer.seed },
         uSpeed: { value: [layer.speedX, layer.speedZ] },
@@ -436,13 +399,18 @@ function MistLayer() {
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime()
-    uniforms.forEach(u => { u.uTime.value = t })
+    uniforms.forEach((u) => {
+      u.uTime.value = t
+    })
   })
 
   return (
     <>
       {MIST_LAYERS.map((layer, i) => (
-        <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[0, layer.y, 0]}>
+        <mesh
+          key={i}
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[0, layer.y, 0]}>
           <planeGeometry args={[20, 20]} />
           <shaderMaterial
             vertexShader={mistVert}
